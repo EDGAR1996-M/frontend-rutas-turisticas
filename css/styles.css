@@ -196,6 +196,98 @@ main > section[id] {
   transition: transform 220ms ease, box-shadow 220ms ease;
 }
 
+.route-management,
+.place-reviews {
+  padding: clamp(1rem, 3vw, 1.75rem);
+  border: 1px solid rgba(23, 60, 53, 0.12);
+  border-radius: 1rem;
+  background: rgba(246, 244, 235, 0.96);
+  box-shadow: 0 16px 36px rgba(23, 60, 53, 0.14);
+}
+
+.route-management-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.route-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 0.85rem;
+}
+
+.managed-route,
+.route-editor,
+.place-review,
+.review-form {
+  padding: 1rem;
+  border: 1px solid rgba(23, 60, 53, 0.12);
+  border-radius: 0.75rem;
+  background: #fff;
+}
+
+.managed-route {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.managed-route h3,
+.route-editor h3,
+.place-reviews h3 {
+  color: #173c35;
+}
+
+.managed-route-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.route-editor-trace {
+  padding: 1rem;
+  border-radius: 0.7rem;
+  background: #f5f7f2;
+}
+
+.route-point-list {
+  max-height: 10rem;
+  overflow: auto;
+  padding-left: 1.5rem;
+  color: #43584e;
+  font-size: 0.85rem;
+}
+
+.route-point-list li + li {
+  margin-top: 0.25rem;
+}
+
+.place-review + .place-review {
+  margin-top: 0.75rem;
+}
+
+.review-rating {
+  flex: 0 0 auto;
+  color: #7b5810;
+  font-weight: 800;
+}
+
+.review-photos {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+}
+
+.review-photos img {
+  width: 92px;
+  height: 72px;
+  border-radius: 0.45rem;
+  object-fit: cover;
+}
+
 .stop-card {
   overflow: hidden;
   border: 1px solid rgba(23, 60, 53, 0.1);
@@ -243,6 +335,25 @@ main > section[id] {
   height: 100%;
   object-fit: cover;
   transition: transform 500ms ease;
+}
+
+.story-image-button,
+.stop-image-button {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.story-image-button:focus-visible,
+.stop-image-button:focus-visible {
+  outline: 3px solid #d7ed9f;
+  outline-offset: -4px;
 }
 
 .story-region {
@@ -316,6 +427,52 @@ main > section[id] {
   scroll-snap-type: x mandatory;
 }
 
+.photo-gallery {
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px solid rgba(23, 60, 53, 0.1);
+  border-radius: 0.8rem;
+  background: rgba(255, 255, 255, 0.82);
+}
+
+.photo-thumbnails {
+  display: flex;
+  gap: 0.65rem;
+  overflow-x: auto;
+  padding: 0.3rem 0.15rem;
+  scroll-snap-type: x mandatory;
+}
+
+.photo-thumbnail {
+  flex: 0 0 120px;
+  height: 82px;
+  overflow: hidden;
+  padding: 0.2rem;
+  border: 2px solid transparent;
+  border-radius: 0.65rem;
+  background: #fff;
+  cursor: pointer;
+  scroll-snap-align: start;
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.photo-thumbnail img {
+  width: 100%;
+  height: 100%;
+  border-radius: 0.4rem;
+  object-fit: cover;
+}
+
+.photo-thumbnail.is-active {
+  border-color: #1e6b4c;
+  box-shadow: 0 0 0 3px rgba(30, 107, 76, 0.18);
+}
+
+.photo-thumbnail:focus-visible {
+  outline: 3px solid rgba(30, 107, 76, 0.5);
+  outline-offset: 2px;
+}
+
 .story-thumbnail {
   flex: 0 0 138px;
   overflow: hidden;
@@ -360,6 +517,123 @@ main > section[id] {
   height: 210px;
   overflow: hidden;
   background: #dfe8df;
+}
+
+.stop-photo-gallery {
+  margin: 0.35rem 0 0.75rem;
+  padding: 0.65rem;
+  border: 1px solid rgba(23, 60, 53, 0.1);
+  border-radius: 0.6rem;
+  background: #f7f9f5;
+}
+
+.stop-photo-thumbnails {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding: 0.2rem 0.15rem;
+  scroll-snap-type: x mandatory;
+}
+
+.stop-photo-thumbnail {
+  flex: 0 0 84px;
+  height: 60px;
+  overflow: hidden;
+  padding: 0.15rem;
+  border: 2px solid transparent;
+  border-radius: 0.5rem;
+  background: #fff;
+  cursor: pointer;
+  scroll-snap-align: start;
+  transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.stop-photo-thumbnail img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 0.3rem;
+  object-fit: cover;
+}
+
+.stop-photo-thumbnail.is-active {
+  border-color: #1e6b4c;
+  box-shadow: 0 0 0 2px rgba(30, 107, 76, 0.15);
+}
+
+.stop-photo-thumbnail:focus-visible {
+  outline: 3px solid rgba(30, 107, 76, 0.5);
+  outline-offset: 2px;
+}
+
+.restaurant-section {
+  padding: clamp(1rem, 3vw, 1.75rem);
+  border: 1px solid rgba(23, 60, 53, 0.12);
+  border-radius: 1rem;
+  background: rgba(246, 244, 235, 0.96);
+  box-shadow: 0 16px 36px rgba(23, 60, 53, 0.16);
+}
+
+.restaurant-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.75rem;
+  background: rgba(255, 255, 255, 0.82);
+}
+
+.restaurant-heading h2 {
+  color: #173c35;
+}
+
+.restaurant-disclaimer {
+  padding: 0.8rem 1rem;
+  border-left: 4px solid #bd8a39;
+  border-radius: 0.55rem;
+  color: #3e5149;
+  background: rgba(255, 255, 255, 0.75);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.restaurant-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 0.85rem;
+}
+
+.restaurant-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem;
+  border: 1px solid rgba(23, 60, 53, 0.12);
+  border-radius: 0.75rem;
+  background: #fff;
+  box-shadow: 0 8px 18px rgba(23, 60, 53, 0.1);
+}
+
+.restaurant-card h3 {
+  color: #173c35;
+}
+
+.restaurant-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.route-result {
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px solid rgba(23, 60, 53, 0.15);
+  border-left: 4px solid #b94f2f;
+  border-radius: 0.65rem;
+  color: #344840;
+  background: #fff;
 }
 
 .stop-image {
@@ -552,6 +826,17 @@ main > section[id] {
 
   .story-thumbnail {
     flex-basis: 118px;
+  }
+
+  .restaurant-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .route-management-heading {
+    align-items: flex-start;
+    flex-direction: column;
   }
 }
 

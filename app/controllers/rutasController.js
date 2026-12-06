@@ -54,6 +54,32 @@
       brand: "Rutas Turísticas", language: "Idioma", eyebrow: "Descubre Colombia",
       menuLabel: "Menú principal", navHome: "Inicio", navExplore: "Explorar",
       navMap: "Mapa", navStories: "Descripciones", navPlaces: "Lugares",
+      navRestaurants: "Restaurantes", navRoutes: "Rutas",
+      routesTitle: "Administrar rutas", routesLoading: "Cargando rutas...",
+      routesEmpty: "No hay rutas disponibles para esta región.",
+      routeCreate: "Agregar ruta", routeEdit: "Modificar ruta",
+      routeName: "Nombre de la ruta", routeCity: "Ciudad", routeType: "Tipo de ruta",
+      routeTrace: "Trazado en el mapa", routeTraceHelp: "Activa el trazado y haz clic en el mapa para agregar puntos.",
+      routeStartDrawing: "Agregar puntos desde el mapa", routeStopDrawing: "Terminar trazado",
+      routePoints: "Puntos del trazado", routeClearPoints: "Borrar puntos",
+      routeSource: "Fuente verificable del trazado (HTTPS)", routeSave: "Guardar ruta",
+      routeSaving: "Guardando ruta...",
+      routeCancel: "Cancelar", routeDelete: "Eliminar ruta", routeShowMap: "Ver ruta en el mapa",
+      routeDeleteConfirm: "¿Seguro que deseas eliminar esta ruta?",
+      routeSaved: "Ruta guardada.", routeSaveError: "No se pudo guardar la ruta.",
+      routeLoadError: "No se pudieron cargar las rutas o catálogos.",
+      routeRequired: "Completa el nombre, la ciudad y el tipo de ruta.",
+      routeTraceError: "El trazado necesita al menos dos puntos válidos.",
+      routeSourceError: "Agrega una fuente HTTPS válida para el trazado.",
+      routeDrawing: "Haz clic en dos o más puntos del mapa para dibujar la ruta.",
+      reviewsTitle: "Reseñas del lugar", reviewsLoading: "Cargando reseñas...",
+      reviewsEmpty: "Todavía no hay reseñas para este lugar.",
+      reviewRating: "Calificación", reviewComment: "Comentario",
+      reviewSubmit: "Publicar reseña", reviewSaving: "Enviando reseña...",
+      reviewSaved: "Tu reseña fue publicada.", reviewError: "No se pudo publicar la reseña.",
+      reviewRequired: "Escribe un comentario de hasta 2000 caracteres.",
+      fourPhotoLoading: "Buscando cuatro fotos verificadas antes de mostrar precios...",
+      fourPhotoRequired: "El precio se mostrará cuando haya cuatro fotos reales verificadas del lugar.",
       activitiesTitle: "Actividades sugeridas", costTitle: "Estimado por grupo",
       individualPackage: "Individual · 1 persona", familyPackage: "Familiar · 4 personas",
       businessPackage: "Empresarial · 10 personas",
@@ -71,6 +97,24 @@
       moreStories: "Explora otros sitios", openStory: "Abrir historia",
       photoCredit: "Ver foto y licencia en Wikimedia Commons",
       photoReference: "Imagen representativa",
+      galleryTitle: "Galería del lugar y la ruta",
+      galleryLoading: "Buscando fotografías del lugar...",
+      galleryEmpty: "No hay más fotografías verificadas para este lugar.",
+      restaurantsTitle: "Restaurantes cercanos",
+      restaurantsLoading: "Buscando restaurantes registrados cerca...",
+      restaurantsEmpty: "No encontramos restaurantes con nombre registrados en OpenStreetMap a menos de 3 km.",
+      restaurantsError: "No se pudo consultar el mapa de restaurantes. Intenta de nuevo más tarde.",
+      restaurantsHelp: "Lugares registrados por colaboradores de OpenStreetMap; el registro no confirma que estén abiertos ni que sirvan comida típica. Verifica antes de ir.",
+      restaurantSource: "Ver ficha en OpenStreetMap",
+      restaurantUnknownCuisine: "Tipo de cocina no especificado en el mapa",
+      restaurantDistance: "del lugar",
+      routeToRestaurant: "Trazar ruta vial",
+      routeLoading: "Calculando ruta...",
+      routeTitle: "Trazado vial calculado",
+      routeDistance: "Distancia",
+      routeDuration: "Tiempo estimado en automóvil",
+      routeSourceNote: "Ruta calculada sobre la red vial de OpenStreetMap/OSRM; no es una ruta turística oficial. Confirma el estado de la vía.",
+      routeError: "No se pudo calcular una ruta vial fiable para este restaurante.",
       imageSearchError: "No se pudieron consultar algunas fotos; se mantienen imágenes representativas.",
       regionUnknown: "Región no especificada", minutes: "min", route: "Ruta",
       routeUnknown: "Ruta no especificada", viewMap: "Ver en el mapa"
@@ -79,6 +123,7 @@
       brand: "Tourist Routes", language: "Language", eyebrow: "Discover Colombia",
       menuLabel: "Main menu", navHome: "Home", navExplore: "Explore",
       navMap: "Map", navStories: "Descriptions", navPlaces: "Places",
+      navRestaurants: "Restaurants",
       activitiesTitle: "Suggested activities", costTitle: "Estimated group cost",
       individualPackage: "Individual · 1 person", familyPackage: "Family · 4 people",
       businessPackage: "Business · 10 people",
@@ -96,6 +141,24 @@
       moreStories: "Explore other places", openStory: "Open story",
       photoCredit: "View photo and license on Wikimedia Commons",
       photoReference: "Representative image",
+      galleryTitle: "Place and route gallery",
+      galleryLoading: "Searching for place photos...",
+      galleryEmpty: "No additional verified photos were found for this place.",
+      restaurantsTitle: "Nearby restaurants",
+      restaurantsLoading: "Searching for mapped restaurants nearby...",
+      restaurantsEmpty: "No named restaurants were found in OpenStreetMap within 3 km.",
+      restaurantsError: "Could not load mapped restaurants. Please try again later.",
+      restaurantsHelp: "Places mapped by OpenStreetMap contributors; the listing does not confirm opening status or local cuisine. Verify before visiting.",
+      restaurantSource: "View OpenStreetMap entry",
+      restaurantUnknownCuisine: "Cuisine not specified on the map",
+      restaurantDistance: "from this place",
+      routeToRestaurant: "Calculate road route",
+      routeLoading: "Calculating route...",
+      routeTitle: "Calculated road route",
+      routeDistance: "Distance",
+      routeDuration: "Estimated driving time",
+      routeSourceNote: "Route calculated on the OpenStreetMap/OSRM road network; it is not an official tourist itinerary. Check road conditions.",
+      routeError: "Could not calculate a reliable road route to this restaurant.",
       imageSearchError: "Some photos could not be retrieved; representative images are shown instead.",
       regionUnknown: "Region not specified", minutes: "min", route: "Route",
       routeUnknown: "Route not specified", viewMap: "View on map"
@@ -104,6 +167,7 @@
       brand: "Routes touristiques", language: "Langue", eyebrow: "Découvrez la Colombie",
       menuLabel: "Menu principal", navHome: "Accueil", navExplore: "Explorer",
       navMap: "Carte", navStories: "Descriptions", navPlaces: "Lieux",
+      navRestaurants: "Restaurants",
       activitiesTitle: "Activités suggérées", costTitle: "Estimation par groupe",
       individualPackage: "Individuel · 1 personne", familyPackage: "Famille · 4 personnes",
       businessPackage: "Entreprise · 10 personnes",
@@ -121,6 +185,24 @@
       moreStories: "Découvrez d'autres lieux", openStory: "Ouvrir le récit",
       photoCredit: "Voir la photo et sa licence sur Wikimedia Commons",
       photoReference: "Image représentative",
+      galleryTitle: "Galerie du lieu et de l’itinéraire",
+      galleryLoading: "Recherche de photos du lieu...",
+      galleryEmpty: "Aucune autre photo vérifiée n’a été trouvée.",
+      restaurantsTitle: "Restaurants à proximité",
+      restaurantsLoading: "Recherche des restaurants cartographiés à proximité...",
+      restaurantsEmpty: "Aucun restaurant nommé trouvé sur OpenStreetMap dans un rayon de 3 km.",
+      restaurantsError: "Impossible de charger les restaurants cartographiés.",
+      restaurantsHelp: "Lieux enregistrés par les contributeurs OpenStreetMap ; leur présence ne confirme ni l’ouverture ni la cuisine locale. Vérifiez avant de vous déplacer.",
+      restaurantSource: "Voir la fiche OpenStreetMap",
+      restaurantUnknownCuisine: "Cuisine non précisée sur la carte",
+      restaurantDistance: "du lieu",
+      routeToRestaurant: "Calculer l’itinéraire routier",
+      routeLoading: "Calcul de l’itinéraire...",
+      routeTitle: "Itinéraire routier calculé",
+      routeDistance: "Distance",
+      routeDuration: "Durée estimée en voiture",
+      routeSourceNote: "Itinéraire calculé sur le réseau routier OpenStreetMap/OSRM ; ce n’est pas un circuit touristique officiel. Vérifiez l’état des routes.",
+      routeError: "Impossible de calculer un itinéraire routier fiable.",
       imageSearchError: "Certaines photos sont indisponibles ; des images représentatives sont affichées.",
       regionUnknown: "Région non précisée", minutes: "min", route: "Itinéraire",
       routeUnknown: "Itinéraire non précisé", viewMap: "Voir sur la carte"
@@ -129,6 +211,7 @@
       brand: "Rotas turísticas", language: "Idioma", eyebrow: "Descubra a Colômbia",
       menuLabel: "Menu principal", navHome: "Início", navExplore: "Explorar",
       navMap: "Mapa", navStories: "Descrições", navPlaces: "Lugares",
+      navRestaurants: "Restaurantes",
       activitiesTitle: "Atividades sugeridas", costTitle: "Estimativa por grupo",
       individualPackage: "Individual · 1 pessoa", familyPackage: "Família · 4 pessoas",
       businessPackage: "Empresa · 10 pessoas",
@@ -146,6 +229,24 @@
       moreStories: "Explore outros lugares", openStory: "Abrir história",
       photoCredit: "Ver foto e licença no Wikimedia Commons",
       photoReference: "Imagem representativa",
+      galleryTitle: "Galeria do local e da rota",
+      galleryLoading: "Buscando fotos do local...",
+      galleryEmpty: "Não foram encontradas outras fotos verificadas.",
+      restaurantsTitle: "Restaurantes próximos",
+      restaurantsLoading: "Buscando restaurantes mapeados nas proximidades...",
+      restaurantsEmpty: "Nenhum restaurante identificado no OpenStreetMap em até 3 km.",
+      restaurantsError: "Não foi possível carregar os restaurantes mapeados.",
+      restaurantsHelp: "Locais registrados por colaboradores do OpenStreetMap; o registro não confirma funcionamento nem culinária local. Verifique antes de visitar.",
+      restaurantSource: "Ver registro no OpenStreetMap",
+      restaurantUnknownCuisine: "Tipo de cozinha não especificado no mapa",
+      restaurantDistance: "do local",
+      routeToRestaurant: "Calcular rota rodoviária",
+      routeLoading: "Calculando rota...",
+      routeTitle: "Rota rodoviária calculada",
+      routeDistance: "Distância",
+      routeDuration: "Tempo estimado de carro",
+      routeSourceNote: "Rota calculada na rede viária OpenStreetMap/OSRM; não é um roteiro turístico oficial. Confirme as condições da estrada.",
+      routeError: "Não foi possível calcular uma rota rodoviária confiável.",
       imageSearchError: "Algumas fotos não foram encontradas; imagens representativas são exibidas.",
       regionUnknown: "Região não informada", minutes: "min", route: "Rota",
       routeUnknown: "Rota não informada", viewMap: "Ver no mapa"
@@ -154,6 +255,7 @@
       brand: "مسارات سياحية", language: "اللغة", eyebrow: "اكتشف كولومبيا",
       menuLabel: "القائمة الرئيسية", navHome: "الرئيسية", navExplore: "استكشف",
       navMap: "الخريطة", navStories: "الأوصاف", navPlaces: "الأماكن",
+      navRestaurants: "المطاعم",
       activitiesTitle: "أنشطة مقترحة", costTitle: "التكلفة التقديرية للمجموعة",
       individualPackage: "فردي · شخص واحد", familyPackage: "عائلة · 4 أشخاص",
       businessPackage: "شركة · 10 أشخاص",
@@ -171,6 +273,24 @@
       moreStories: "اكتشف أماكن أخرى", openStory: "افتح القصة",
       photoCredit: "عرض الصورة والترخيص في ويكيميديا كومنز",
       photoReference: "صورة تمثيلية",
+      galleryTitle: "معرض صور المكان والمسار",
+      galleryLoading: "جارٍ البحث عن صور للمكان...",
+      galleryEmpty: "لم يتم العثور على صور إضافية موثقة.",
+      restaurantsTitle: "مطاعم قريبة",
+      restaurantsLoading: "جارٍ البحث عن المطاعم المسجلة على الخريطة...",
+      restaurantsEmpty: "لم يتم العثور على مطاعم مسماة على OpenStreetMap ضمن 3 كم.",
+      restaurantsError: "تعذر تحميل المطاعم المسجلة على الخريطة.",
+      restaurantsHelp: "أماكن سجلها مساهمو OpenStreetMap؛ لا يؤكد التسجيل أنها مفتوحة أو تقدم طعامًا محليًا. تحقق قبل الزيارة.",
+      restaurantSource: "عرض سجل OpenStreetMap",
+      restaurantUnknownCuisine: "نوع المطبخ غير محدد على الخريطة",
+      restaurantDistance: "من الموقع",
+      routeToRestaurant: "احسب مسار الطريق",
+      routeLoading: "جارٍ حساب المسار...",
+      routeTitle: "مسار طريق محسوب",
+      routeDistance: "المسافة",
+      routeDuration: "الوقت المقدر بالسيارة",
+      routeSourceNote: "تم حساب المسار على شبكة طرق OpenStreetMap/OSRM؛ وليس مسارًا سياحيًا رسميًا. تحقق من حالة الطريق.",
+      routeError: "تعذر حساب مسار طريق موثوق إلى هذا المطعم.",
       imageSearchError: "تعذر جلب بعض الصور؛ تُعرض صور تمثيلية بدلاً منها.",
       regionUnknown: "المنطقة غير محددة", minutes: "دقيقة", route: "المسار",
       routeUnknown: "المسار غير محدد", viewMap: "عرض على الخريطة"
@@ -179,6 +299,7 @@
       brand: "旅游路线", language: "语言", eyebrow: "探索哥伦比亚",
       menuLabel: "主菜单", navHome: "首页", navExplore: "探索",
       navMap: "地图", navStories: "介绍", navPlaces: "景点",
+      navRestaurants: "餐厅",
       activitiesTitle: "推荐活动", costTitle: "团队费用估算",
       individualPackage: "个人 · 1人", familyPackage: "家庭 · 4人",
       businessPackage: "企业 · 10人",
@@ -196,6 +317,24 @@
       moreStories: "探索其他地点", openStory: "打开故事",
       photoCredit: "在维基共享资源查看图片和许可",
       photoReference: "代表性图片",
+      galleryTitle: "景点与路线照片库",
+      galleryLoading: "正在搜索景点照片...",
+      galleryEmpty: "未找到更多经过核实的照片。",
+      restaurantsTitle: "附近餐厅",
+      restaurantsLoading: "正在搜索地图上的附近餐厅...",
+      restaurantsEmpty: "OpenStreetMap 上 3 公里内没有找到有名称的餐厅。",
+      restaurantsError: "无法加载地图餐厅信息。",
+      restaurantsHelp: "这些地点由 OpenStreetMap 志愿者标注；标注不代表仍在营业或提供当地菜肴。前往前请核实。",
+      restaurantSource: "查看 OpenStreetMap 条目",
+      restaurantUnknownCuisine: "地图未注明菜系",
+      restaurantDistance: "距景点",
+      routeToRestaurant: "计算道路路线",
+      routeLoading: "正在计算路线...",
+      routeTitle: "已计算的道路路线",
+      routeDistance: "距离",
+      routeDuration: "预计驾车时间",
+      routeSourceNote: "路线根据 OpenStreetMap/OSRM 道路网络计算；并非官方旅游路线。请确认道路状况。",
+      routeError: "无法计算可靠的道路路线。",
       imageSearchError: "部分照片无法获取；已改用代表性图片。",
       regionUnknown: "未注明地区", minutes: "分钟", route: "路线",
       routeUnknown: "未注明路线", viewMap: "在地图上查看"
@@ -204,6 +343,7 @@
       brand: "पर्यटन मार्ग", language: "भाषा", eyebrow: "कोलंबिया की खोज करें",
       menuLabel: "मुख्य मेनू", navHome: "होम", navExplore: "खोजें",
       navMap: "मानचित्र", navStories: "विवरण", navPlaces: "स्थान",
+      navRestaurants: "रेस्तराँ",
       activitiesTitle: "सुझाई गई गतिविधियाँ", costTitle: "समूह लागत का अनुमान",
       individualPackage: "व्यक्तिगत · 1 व्यक्ति", familyPackage: "परिवार · 4 लोग",
       businessPackage: "व्यवसाय · 10 लोग",
@@ -221,6 +361,24 @@
       moreStories: "अन्य स्थान देखें", openStory: "कहानी खोलें",
       photoCredit: "Wikimedia Commons पर फ़ोटो और लाइसेंस देखें",
       photoReference: "प्रतिनिधि चित्र",
+      galleryTitle: "स्थान और मार्ग की फ़ोटो गैलरी",
+      galleryLoading: "स्थान की फ़ोटो खोजी जा रही हैं...",
+      galleryEmpty: "इस स्थान की अन्य सत्यापित फ़ोटो नहीं मिलीं।",
+      restaurantsTitle: "आस-पास के रेस्तराँ",
+      restaurantsLoading: "मानचित्र पर दर्ज आस-पास के रेस्तराँ खोजे जा रहे हैं...",
+      restaurantsEmpty: "3 किमी के भीतर OpenStreetMap पर नाम वाले रेस्तराँ नहीं मिले।",
+      restaurantsError: "मानचित्र के रेस्तराँ लोड नहीं हो सके।",
+      restaurantsHelp: "OpenStreetMap योगदानकर्ताओं द्वारा दर्ज स्थान; यह दर्जा खुला होने या स्थानीय भोजन मिलने की पुष्टि नहीं करता। जाने से पहले जाँचें।",
+      restaurantSource: "OpenStreetMap रिकॉर्ड देखें",
+      restaurantUnknownCuisine: "मानचित्र पर भोजन का प्रकार निर्दिष्ट नहीं",
+      restaurantDistance: "स्थान से",
+      routeToRestaurant: "सड़क मार्ग गणना करें",
+      routeLoading: "मार्ग की गणना हो रही है...",
+      routeTitle: "गणना किया गया सड़क मार्ग",
+      routeDistance: "दूरी",
+      routeDuration: "अनुमानित ड्राइव समय",
+      routeSourceNote: "OpenStreetMap/OSRM सड़क नेटवर्क पर गणना की गई; यह आधिकारिक पर्यटन मार्ग नहीं है। सड़क की स्थिति जाँचें।",
+      routeError: "विश्वसनीय सड़क मार्ग की गणना नहीं हो सकी।",
       imageSearchError: "कुछ फ़ोटो नहीं मिल सकीं; प्रतिनिधि चित्र दिखाए जा रहे हैं।",
       regionUnknown: "क्षेत्र निर्दिष्ट नहीं", minutes: "मिनट", route: "मार्ग",
       routeUnknown: "मार्ग निर्दिष्ट नहीं", viewMap: "मानचित्र पर देखें"
@@ -229,6 +387,7 @@
       brand: "Njia za Utalii", language: "Lugha", eyebrow: "Gundua Kolombia",
       menuLabel: "Menyu kuu", navHome: "Mwanzo", navExplore: "Gundua",
       navMap: "Ramani", navStories: "Maelezo", navPlaces: "Maeneo",
+      navRestaurants: "Migahawa",
       activitiesTitle: "Shughuli zinazopendekezwa", costTitle: "Makadirio ya gharama ya kikundi",
       individualPackage: "Mtu mmoja · 1", familyPackage: "Familia · watu 4",
       businessPackage: "Biashara · watu 10",
@@ -246,6 +405,24 @@
       moreStories: "Gundua maeneo mengine", openStory: "Fungua hadithi",
       photoCredit: "Tazama picha na leseni kwenye Wikimedia Commons",
       photoReference: "Picha ya uwakilishi",
+      galleryTitle: "Matunzio ya picha ya eneo na njia",
+      galleryLoading: "Inatafuta picha za eneo...",
+      galleryEmpty: "Hakuna picha nyingine zilizothibitishwa zilizopatikana.",
+      restaurantsTitle: "Migahawa iliyo karibu",
+      restaurantsLoading: "Inatafuta migahawa iliyo kwenye ramani karibu...",
+      restaurantsEmpty: "Hakuna migahawa yenye jina iliyopatikana OpenStreetMap ndani ya kilomita 3.",
+      restaurantsError: "Migahawa ya ramani haikuweza kupakiwa.",
+      restaurantsHelp: "Maeneo yaliyowekwa na wachangiaji wa OpenStreetMap; rekodi haithibitishi kuwa yamefunguliwa au yana chakula cha eneo. Hakikisha kabla ya kutembelea.",
+      restaurantSource: "Tazama rekodi ya OpenStreetMap",
+      restaurantUnknownCuisine: "Aina ya chakula haijaonyeshwa kwenye ramani",
+      restaurantDistance: "kutoka eneo",
+      routeToRestaurant: "Kokotoa njia ya barabara",
+      routeLoading: "Inakokotoa njia...",
+      routeTitle: "Njia ya barabara iliyokokotolewa",
+      routeDistance: "Umbali",
+      routeDuration: "Muda wa makadirio kwa gari",
+      routeSourceNote: "Njia imekokotolewa kwa mtandao wa barabara wa OpenStreetMap/OSRM; si ratiba rasmi ya utalii. Thibitisha hali ya barabara.",
+      routeError: "Haikuwezekana kukokotoa njia ya barabara inayoaminika.",
       imageSearchError: "Baadhi ya picha hazikupatikana; picha za uwakilishi zinaonyeshwa.",
       regionUnknown: "Kanda haijatajwa", minutes: "dak", route: "Njia",
       routeUnknown: "Njia haijatajwa", viewMap: "Tazama kwenye ramani"
@@ -253,23 +430,53 @@
   };
 
   angular.module("rutasApp").controller("RutasController", [
-    "$scope", "$timeout", "apiService", "routeDetailsService",
-    function ($scope, $timeout, apiService, routeDetailsService) {
+    "$scope", "$timeout", "apiService", "routeDetailsService", "nearbyPlacesService",
+    function ($scope, $timeout, apiService, routeDetailsService, nearbyPlacesService) {
       var map;
       var markerLayer;
+      var restaurantLayer;
+      var routeLayer;
+      var touristRouteLayer;
+      var routeDraftLayer;
+      var restaurantRequestId = 0;
+      var routeRequestId = 0;
+      var reviewRequestId = 0;
       var defaultCenter = [4.57, -74.29];
 
       $scope.paradas = [];
+      $scope.rutas = [];
+      $scope.ciudades = [];
+      $scope.tiposRuta = [];
       $scope.idiomas = [];
       $scope.idiomaActual = "es";
       $scope.busqueda = "";
-      $scope.regionActual = "";
+      $scope.regionActual = null;
       $scope.cargando = false;
       $scope.errorParadas = "";
       $scope.errorIdiomas = "";
       $scope.historiaSeleccionada = null;
       $scope.errorImagenes = false;
       $scope.menuAbierto = false;
+      $scope.restaurantes = [];
+      $scope.cargandoRestaurantes = false;
+      $scope.errorRestaurantes = false;
+      $scope.rutaRestaurante = null;
+      $scope.cargandoRutaRestaurante = false;
+      $scope.errorRutaRestaurante = false;
+      $scope.cargandoRutas = false;
+      $scope.errorRutas = "";
+      $scope.errorFormularioRuta = "";
+      $scope.mensajeRuta = "";
+      $scope.routeForm = null;
+      $scope.editingRouteId = null;
+      $scope.dibujandoTrazado = false;
+      $scope.errorCatalogosRuta = "";
+      $scope.resenas = [];
+      $scope.resenaNueva = { calificacion: 5, comentario: "" };
+      $scope.cargandoResenas = false;
+      $scope.enviandoResena = false;
+      $scope.errorResenas = "";
+      $scope.mensajeResena = "";
 
       $scope.t = function (key) {
         var currentMessages = messages[$scope.idiomaActual] || messages.es;
@@ -308,8 +515,19 @@
           stop.historia || stop.story || stop.descripcion || route.descripcion || "";
       };
 
-      $scope.seleccionarHistoria = function (stop) {
+      $scope.seleccionarHistoria = function (stop, focusMap) {
+        if (!stop) return;
+        var sameStop = $scope.historiaSeleccionada &&
+          $scope.historiaSeleccionada.id === stop.id;
         $scope.historiaSeleccionada = stop;
+        if (focusMap) focusStopOnMap(stop);
+        if (!sameStop) {
+          loadReviews(stop);
+          $scope.resenaNueva = { calificacion: 5, comentario: "" };
+          $scope.mensajeResena = "";
+        }
+        if (sameStop && ($scope.cargandoRestaurantes || stop._restaurantsLoaded)) return;
+        loadNearbyRestaurants(stop);
       };
 
       $scope.imagenParada = function (stop) {
@@ -318,6 +536,7 @@
           route.imagen || route.image || route.foto || route.imageUrl;
         if (typeof image === "string" && image.trim()) return image;
         if (stop.fotoCommons && stop.fotoCommons.url) return stop.fotoCommons.url;
+        if (stop.galeriaCommons && stop.galeriaCommons.length) return stop.galeriaCommons[0].url;
 
         var region = normalizeText(route.region || "");
         var city = normalizeText(route.ciudad && route.ciudad.nombre || "");
@@ -343,6 +562,227 @@
         return images[index];
       };
 
+      $scope.galeriaParada = function (stop) {
+        if (stop.galeriaCommons && stop.galeriaCommons.length) return stop.galeriaCommons;
+        if (stop.fotoCommons) return [stop.fotoCommons];
+        return [{
+          url: $scope.imagenParada(stop),
+          page: "",
+          title: stop.nombre,
+          isRepresentative: true
+        }];
+      };
+
+      $scope.fotoActual = function (stop) {
+        return stop.fotoSeleccionada || $scope.galeriaParada(stop)[0];
+      };
+
+      $scope.seleccionarFoto = function (stop, photo) {
+        if (!stop || !photo) return;
+        stop.fotoSeleccionada = photo;
+        $scope.seleccionarHistoria(stop, true);
+      };
+
+      $scope.fotoPrincipal = function (stop) {
+        return $scope.fotoActual(stop).url;
+      };
+
+      $scope.fotosReales = function (stop) {
+        return (stop && stop.galeriaCommons || []).filter(function (photo) {
+          return photo && !photo.isRepresentative && photo.page;
+        }).length;
+      };
+
+      $scope.precioVisible = function (stop) {
+        return !stop || !stop.detalleRuta || $scope.fotosReales(stop) >= 4;
+      };
+
+      $scope.iniciarRutaNueva = function () {
+        $scope.editingRouteId = null;
+        $scope.dibujandoTrazado = false;
+        $scope.routeForm = {
+          nombre: "",
+          ciudadId: "",
+          tipoId: "",
+          trazado: [],
+          fuenteTrazado: ""
+        };
+        $scope.errorFormularioRuta = "";
+        $scope.mensajeRuta = "";
+        clearRouteDraft();
+      };
+
+      $scope.editarRuta = function (route) {
+        if (!route) return;
+        $scope.editingRouteId = route.id;
+        $scope.dibujandoTrazado = false;
+        $scope.routeForm = {
+          nombre: route.nombre || "",
+          ciudadId: route.ciudad && route.ciudad.id || "",
+          tipoId: route.tipo && route.tipo.id || "",
+          trazado: getRoutePoints(route),
+          fuenteTrazado: route.fuenteTrazado || ""
+        };
+        $scope.errorFormularioRuta = "";
+        $scope.mensajeRuta = "";
+        updateRouteDraft();
+      };
+
+      $scope.cancelarEdicionRuta = function () {
+        $scope.routeForm = null;
+        $scope.editingRouteId = null;
+        $scope.dibujandoTrazado = false;
+        $scope.errorFormularioRuta = "";
+        clearRouteDraft();
+      };
+
+      $scope.alternarDibujoRuta = function () {
+        if (!$scope.routeForm) return;
+        $scope.dibujandoTrazado = !$scope.dibujandoTrazado;
+        $scope.errorFormularioRuta = "";
+      };
+
+      $scope.quitarPuntoRuta = function (index) {
+        if (!$scope.routeForm) return;
+        $scope.routeForm.trazado.splice(index, 1);
+        updateRouteDraft();
+      };
+
+      $scope.limpiarTrazadoRuta = function () {
+        if (!$scope.routeForm) return;
+        $scope.routeForm.trazado = [];
+        $scope.errorFormularioRuta = "";
+        updateRouteDraft();
+      };
+
+      $scope.verRutaEnMapa = function (route) {
+        if (!map || !route) return;
+        scrollToMap();
+        var points = getRoutePoints(route);
+        if (points.length > 1) {
+          map.fitBounds(points.map(function (point) {
+            return [point.latitud, point.longitud];
+          }), { padding: [40, 40], maxZoom: 14 });
+          return;
+        }
+        var routeStops = $scope.paradas.filter(function (stop) {
+          return stop.ruta && String(stop.ruta.id) === String(route.id);
+        });
+        if (routeStops.length) {
+          focusStopOnMap(routeStops[0]);
+          return;
+        }
+        var cityCoordinates = route.ciudad && getCoordinates(route.ciudad);
+        if (cityCoordinates) map.setView(cityCoordinates, 12);
+      };
+
+      $scope.guardarRuta = function () {
+        if (!$scope.routeForm) return;
+        var form = $scope.routeForm;
+        var points = form.trazado || [];
+        var name = String(form.nombre || "").trim();
+        if (!name || !form.ciudadId || !form.tipoId) {
+          $scope.errorFormularioRuta = $scope.t("routeRequired");
+          return;
+        }
+        if (points.length === 1 || (points.length > 0 && points.length < 2) ||
+            points.some(function (point) {
+              return !isValidCoordinate(point.latitud, point.longitud);
+            })) {
+          $scope.errorFormularioRuta = $scope.t("routeTraceError");
+          return;
+        }
+        var source = String(form.fuenteTrazado || "").trim();
+        if ((points.length >= 2 || source) && !isHttpsUrl(source)) {
+          $scope.errorFormularioRuta = $scope.t("routeSourceError");
+          return;
+        }
+
+        var payload = {
+          nombre: name,
+          ciudad: { id: Number(form.ciudadId) },
+          tipo: { id: Number(form.tipoId) }
+        };
+        if (points.length >= 2) {
+          payload.trazado = points.map(function (point) {
+            return {
+              longitud: Number(point.longitud),
+              latitud: Number(point.latitud)
+            };
+          });
+          payload.fuenteTrazado = source;
+        } else if (source) {
+          payload.fuenteTrazado = source;
+        }
+
+        $scope.errorFormularioRuta = "";
+        $scope.mensajeRuta = "";
+        $scope.cargandoRutas = true;
+        apiService.saveRoute(payload, $scope.editingRouteId).then(function () {
+          $scope.mensajeRuta = $scope.t("routeSaved");
+          $scope.cancelarEdicionRuta();
+          loadRoutes($scope.regionActual);
+          loadStops();
+        }).catch(function (error) {
+          $scope.errorFormularioRuta = getErrorMessage(error);
+        }).finally(function () {
+          $scope.cargandoRutas = false;
+        });
+      };
+
+      $scope.eliminarRuta = function (route) {
+        if (!route || !route.id || !window.confirm($scope.t("routeDeleteConfirm"))) return;
+        $scope.errorRutas = "";
+        apiService.deleteRoute(route.id).then(function () {
+          if (String($scope.editingRouteId) === String(route.id)) {
+            $scope.cancelarEdicionRuta();
+          }
+          loadRoutes($scope.regionActual);
+          loadStops();
+        }).catch(function (error) {
+          $scope.errorRutas = getErrorMessage(error);
+        });
+      };
+
+      $scope.fotosDeResena = function (review) {
+        return review && (review.fotos || review.photos) || [];
+      };
+
+      $scope.urlFotoResena = function (review, photo) {
+        if (photo && typeof photo === "object" && photo.url) return photo.url;
+        var fileName = typeof photo === "string" ? photo
+          : photo && (photo.nombreArchivo || photo.fileName || photo.nombre);
+        return review && review.id && fileName
+          ? apiService.getReviewPhotoUrl(review.id, fileName)
+          : "";
+      };
+
+      $scope.publicarResena = function () {
+        var stop = $scope.historiaSeleccionada;
+        var rating = Number($scope.resenaNueva.calificacion);
+        var comment = String($scope.resenaNueva.comentario || "").trim();
+        if (!stop || !stop.id || !Number.isInteger(rating) ||
+            rating < 1 || rating > 5 || !comment || comment.length > 2000) {
+          $scope.errorResenas = $scope.t("reviewRequired");
+          return;
+        }
+        $scope.errorResenas = "";
+        $scope.mensajeResena = "";
+        $scope.enviandoResena = true;
+        apiService.createReview(stop.id, {
+          calificacion: rating,
+          comentario: comment
+        }).then(function () {
+          $scope.mensajeResena = $scope.t("reviewSaved");
+          $scope.resenaNueva = { calificacion: 5, comentario: "" };
+          loadReviews(stop);
+        }).catch(function (error) {
+          $scope.errorResenas = getErrorMessage(error);
+        }).finally(function () {
+          $scope.enviandoResena = false;
+        });
+      };
+
       $scope.costoGrupo = function (details, groupSize) {
         if (!details || !groupSize) return "";
         var minimum = formatAmount(details.minimum * groupSize, details.currency);
@@ -350,11 +790,48 @@
         return minimum + " – " + maximum;
       };
 
+      $scope.formatoDistancia = function (distanceMeters) {
+        if (!Number.isFinite(Number(distanceMeters))) return "";
+        var distance = Number(distanceMeters);
+        return distance >= 1000 ? (distance / 1000).toFixed(1) + " km"
+          : Math.round(distance) + " m";
+      };
+
+      $scope.formatoDuracion = function (durationSeconds) {
+        return Math.max(1, Math.round(Number(durationSeconds) / 60)) + " " + $scope.t("minutes");
+      };
+
+      $scope.trazarRutaRestaurante = function (restaurant) {
+        var coordinates = getCoordinates($scope.historiaSeleccionada);
+        if (!coordinates || !restaurant || !map || !routeLayer) return;
+        $scope.cargandoRutaRestaurante = true;
+        $scope.errorRutaRestaurante = false;
+        $scope.rutaRestaurante = null;
+        routeLayer.clearLayers();
+
+        nearbyPlacesService.getDrivingRoute(
+          coordinates,
+          [restaurant.latitude, restaurant.longitude]
+        ).then(function (route) {
+          $scope.rutaRestaurante = angular.extend({ restaurant: restaurant }, route);
+          L.polyline(route.coordinates, {
+            color: "#b94f2f",
+            weight: 5,
+            opacity: 0.88
+          }).addTo(routeLayer);
+          map.fitBounds(routeLayer.getBounds(), { padding: [40, 40], maxZoom: 15 });
+        }).catch(function () {
+          $scope.errorRutaRestaurante = true;
+        }).finally(function () {
+          $scope.cargandoRutaRestaurante = false;
+        });
+      };
+
       $scope.paradasFiltradas = function () {
         var term = ($scope.busqueda || "").trim().toLocaleLowerCase();
         return $scope.paradas.filter(function (stop) {
           var routeName = stop.ruta && stop.ruta.nombre || "";
-          var region = stop.ruta && stop.ruta.region || "";
+          var region = getRegion(stop);
           var content = [
             $scope.textoParada(stop, "nombre"),
             $scope.textoParada(stop, "descripcion"),
@@ -370,11 +847,13 @@
       $scope.regiones = function () {
         var regions = [];
         $scope.paradas.forEach(function (stop) {
-          var region = stop.ruta && stop.ruta.region;
+          var region = getRegion(stop);
           if (region && regions.indexOf(region) === -1) regions.push(region);
         });
         return regions.sort();
       };
+
+      $scope.regionParada = getRegion;
 
       $scope.tieneCoordenadas = function (stop) {
         return !!getCoordinates(stop);
@@ -389,22 +868,41 @@
       $scope.centrarParada = function (stop) {
         var coordinates = getCoordinates(stop);
         if (!map || !coordinates) return;
+        $scope.seleccionarHistoria(stop);
+        scrollToMap();
+        focusStopOnMap(stop);
+      };
+
+      function scrollToMap() {
         var mapElement = document.getElementById("route-map");
+        if (!mapElement) return;
         mapElement.scrollIntoView({
           behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
           block: "center"
         });
+      }
+
+      function focusStopOnMap(stop) {
+        var coordinates = getCoordinates(stop);
+        if (!map || !coordinates) return;
         map.invalidateSize();
-        map.setView(coordinates, 14, { animate: true });
+        map.setView(coordinates, Math.max(map.getZoom(), 14), { animate: true });
+        if (!markerLayer) return;
         markerLayer.eachLayer(function (marker) {
           var position = marker.getLatLng();
           if (position.lat === coordinates[0] && position.lng === coordinates[1]) {
             marker.openPopup();
           }
         });
-      };
+      }
+
+      function getRegion(stop) {
+        var region = stop && (stop.ruta && stop.ruta.region || stop.region);
+        return region ? String(region).trim() : "";
+      }
 
       function getCoordinates(stop) {
+        if (!stop) return null;
         if (stop.latitud === null || stop.latitud === undefined || stop.latitud === "" ||
             stop.longitud === null || stop.longitud === undefined || stop.longitud === "") return null;
         var latitude = Number(stop.latitud);
@@ -430,16 +928,17 @@
         });
         var genericPlaceWords = [
           "bahia", "balneario", "cascada", "cayo", "centro", "isla", "lagos",
-          "muelle", "parque", "plaza", "puerta", "rio", "valle"
+          "muelle", "parque", "plaza", "puerta", "rio", "valle", "nacional", "natural"
         ];
         var specificWords = words.filter(function (word) {
           return genericPlaceWords.indexOf(word) === -1;
         });
         var searchWords = specificWords.length ? specificWords : words;
-        var title = normalizeText(photo.title);
-        return searchWords.length > 0 && searchWords.every(function (word) {
-          return title.indexOf(word) !== -1;
+        var titleWords = normalizeText(photo.title).split(/[^a-z0-9]+/);
+        var matchedWords = searchWords.filter(function (word) {
+          return titleWords.indexOf(word) !== -1;
         });
+        return searchWords.length > 0 && matchedWords.length > 0;
       }
 
       function initializeMap() {
@@ -449,6 +948,20 @@
           maxZoom: 19
         }).addTo(map);
         markerLayer = L.featureGroup().addTo(map);
+        restaurantLayer = L.layerGroup().addTo(map);
+        routeLayer = L.featureGroup().addTo(map);
+        touristRouteLayer = L.featureGroup().addTo(map);
+        routeDraftLayer = L.featureGroup().addTo(map);
+        map.on("click", function (event) {
+          if (!$scope.dibujandoTrazado || !$scope.routeForm) return;
+          $scope.$applyAsync(function () {
+            $scope.routeForm.trazado.push({
+              latitud: event.latlng.lat,
+              longitud: event.latlng.lng
+            });
+            updateRouteDraft();
+          });
+        });
         updateMarkers();
       }
 
@@ -466,10 +979,15 @@
           var title = document.createElement("strong");
           var region = document.createElement("div");
           title.textContent = $scope.textoParada(stop, "nombre");
-          region.textContent = stop.ruta && stop.ruta.region || "";
+          region.textContent = getRegion(stop);
           popup.appendChild(title);
           popup.appendChild(region);
           marker.bindPopup(popup).addTo(markerLayer);
+          marker.on("click", function () {
+            $scope.$applyAsync(function () {
+              $scope.seleccionarHistoria(stop);
+            });
+          });
           bounds.push(coordinates);
         });
 
@@ -478,6 +996,180 @@
         } else {
           map.setView(defaultCenter, 5);
         }
+      }
+
+      function updateTouristRoutes() {
+        if (!touristRouteLayer) return;
+        touristRouteLayer.clearLayers();
+        $scope.rutas.forEach(function (route) {
+          var points = getRoutePoints(route).map(function (point) {
+            return [point.latitud, point.longitud];
+          });
+          if (points.length < 2) return;
+          var line = L.polyline(points, {
+            color: "#315f9b",
+            weight: 4,
+            opacity: 0.78
+          }).addTo(touristRouteLayer);
+          line.bindPopup(route.nombre || $scope.t("route"));
+        });
+      }
+
+      function updateRouteDraft() {
+        if (!routeDraftLayer) return;
+        routeDraftLayer.clearLayers();
+        var points = $scope.routeForm && $scope.routeForm.trazado || [];
+        var coordinates = points.filter(function (point) {
+          return isValidCoordinate(point.latitud, point.longitud);
+        }).map(function (point) {
+          return [Number(point.latitud), Number(point.longitud)];
+        });
+        if (coordinates.length > 1) {
+          L.polyline(coordinates, {
+            color: "#b94f2f",
+            weight: 5,
+            dashArray: "8 8"
+          }).addTo(routeDraftLayer);
+        }
+        coordinates.forEach(function (coordinate) {
+          L.circleMarker(coordinate, {
+            radius: 5,
+            color: "#81391f",
+            fillColor: "#fff",
+            fillOpacity: 1
+          }).addTo(routeDraftLayer);
+        });
+      }
+
+      function clearRouteDraft() {
+        if (routeDraftLayer) routeDraftLayer.clearLayers();
+      }
+
+      function getRoutePoints(route) {
+        var trace = route && route.trazado;
+        if (trace && !Array.isArray(trace) && Array.isArray(trace.coordinates)) {
+          trace = trace.coordinates;
+        }
+        if (!Array.isArray(trace)) return [];
+        return trace.map(function (point) {
+          var latitude = Array.isArray(point) ? point[1] : point && point.latitud;
+          var longitude = Array.isArray(point) ? point[0] : point && point.longitud;
+          return { latitud: Number(latitude), longitud: Number(longitude) };
+        }).filter(function (point) {
+          return isValidCoordinate(point.latitud, point.longitud);
+        });
+      }
+
+      function isValidCoordinate(latitude, longitude) {
+        var lat = Number(latitude);
+        var lon = Number(longitude);
+        return Number.isFinite(lat) && Number.isFinite(lon) &&
+          lat >= -90 && lat <= 90 && lon >= -180 && lon <= 180;
+      }
+
+      function isHttpsUrl(value) {
+        return /^https:\/\/[a-z0-9.-]+\.[a-z]{2,}(?::\d+)?(?:[/?#][^\s]*)?$/i.test(value);
+      }
+
+      function updateRestaurantMarkers(restaurants) {
+        if (!restaurantLayer) return;
+        restaurantLayer.clearLayers();
+        (restaurants || []).forEach(function (restaurant) {
+          var marker = L.circleMarker(
+            [restaurant.latitude, restaurant.longitude],
+            {
+              radius: 8,
+              color: "#713b16",
+              weight: 2,
+              fillColor: "#f0a74a",
+              fillOpacity: 0.95
+            }
+          );
+          var popup = document.createElement("div");
+          var name = document.createElement("strong");
+          var source = document.createElement("a");
+          name.textContent = restaurant.name;
+          source.href = restaurant.sourceUrl;
+          source.target = "_blank";
+          source.rel = "noopener noreferrer";
+          source.textContent = "OpenStreetMap";
+          popup.appendChild(name);
+          popup.appendChild(document.createElement("br"));
+          popup.appendChild(source);
+          marker.bindPopup(popup).addTo(restaurantLayer);
+        });
+      }
+
+      function loadRoutes(region) {
+        $scope.cargandoRutas = true;
+        $scope.errorRutas = "";
+        var requestId = ++routeRequestId;
+        apiService.getRoutes(region).then(function (routes) {
+          if (requestId !== routeRequestId) return;
+          $scope.rutas = routes;
+          updateTouristRoutes();
+        }).catch(function (error) {
+          if (requestId === routeRequestId) $scope.errorRutas = getErrorMessage(error);
+        }).finally(function () {
+          if (requestId === routeRequestId) $scope.cargandoRutas = false;
+        });
+      }
+
+      function loadRouteCatalogs() {
+        $scope.errorCatalogosRuta = "";
+        apiService.getCities().then(function (cities) {
+          $scope.ciudades = cities;
+        }).catch(function (error) {
+          $scope.errorCatalogosRuta = getErrorMessage(error);
+        });
+        apiService.getRouteTypes().then(function (types) {
+          $scope.tiposRuta = types;
+        }).catch(function (error) {
+          $scope.errorCatalogosRuta = getErrorMessage(error);
+        });
+      }
+
+      function loadReviews(stop) {
+        reviewRequestId += 1;
+        var requestId = reviewRequestId;
+        $scope.resenas = [];
+        $scope.errorResenas = "";
+        $scope.cargandoResenas = !!(stop && stop.id);
+        if (!stop || !stop.id) return;
+
+        apiService.getReviews(stop.id).then(function (reviews) {
+          if (requestId === reviewRequestId) $scope.resenas = reviews;
+        }).catch(function (error) {
+          if (requestId === reviewRequestId) $scope.errorResenas = getErrorMessage(error);
+        }).finally(function () {
+          if (requestId === reviewRequestId) $scope.cargandoResenas = false;
+        });
+      }
+
+      function loadNearbyRestaurants(stop) {
+        restaurantRequestId += 1;
+        var requestId = restaurantRequestId;
+        var coordinates = getCoordinates(stop);
+        $scope.restaurantes = [];
+        $scope.cargandoRestaurantes = !!coordinates;
+        $scope.errorRestaurantes = false;
+        $scope.rutaRestaurante = null;
+        $scope.cargandoRutaRestaurante = false;
+        $scope.errorRutaRestaurante = false;
+        if (restaurantLayer) restaurantLayer.clearLayers();
+        if (routeLayer) routeLayer.clearLayers();
+        if (!coordinates) return;
+
+        nearbyPlacesService.getRestaurants(coordinates[0], coordinates[1]).then(function (places) {
+          if (requestId !== restaurantRequestId) return;
+          $scope.restaurantes = places;
+          stop._restaurantsLoaded = true;
+          updateRestaurantMarkers(places);
+        }).catch(function () {
+          if (requestId === restaurantRequestId) $scope.errorRestaurantes = true;
+        }).finally(function () {
+          if (requestId === restaurantRequestId) $scope.cargandoRestaurantes = false;
+        });
       }
 
       function normalizeLanguage(item) {
@@ -554,7 +1246,13 @@
       }
 
       function getErrorMessage(response) {
-        if (!response || response.status <= 0) {
+        if (!response || !Number.isFinite(response.status)) {
+          if (response && response.message) {
+            return "No se pudieron procesar los destinos: " + response.message;
+          }
+          return "No se recibió una respuesta válida de la API.";
+        }
+        if (response.status <= 0) {
           return "No fue posible conectar con la API. Revisa la URL y que el servidor esté activo.";
         }
         if (response.status === 404) {
@@ -568,29 +1266,24 @@
         var visibleStops = $scope.paradasFiltradas();
         if (!visibleStops.length) {
           $scope.historiaSeleccionada = null;
+          loadNearbyRestaurants(null);
+          loadReviews(null);
           return;
         }
 
         for (var index = 0; index < visibleStops.length; index += 1) {
           if ($scope.historiaSeleccionada &&
               visibleStops[index].id === $scope.historiaSeleccionada.id) {
-            $scope.historiaSeleccionada = visibleStops[index];
+            $scope.seleccionarHistoria(visibleStops[index]);
             return;
           }
         }
-        $scope.historiaSeleccionada = visibleStops[0];
+        $scope.seleccionarHistoria(visibleStops[0]);
       }
 
       function loadSiteImages() {
         var pending = $scope.paradas.filter(function (stop) {
-          var route = stop.ruta || {};
-          var images = [
-            stop.imagen, stop.image, stop.foto, stop.imageUrl,
-            route.imagen, route.image, route.foto, route.imageUrl
-          ];
-          return !images.some(function (image) {
-            return typeof image === "string" && image.trim();
-          });
+          return !stop._galleryRequested;
         });
         var nextIndex = 0;
         var activeRequests = 0;
@@ -605,17 +1298,37 @@
 
         function fetchImage(stop) {
           var route = stop.ruta || {};
-          var city = route.ciudad || {};
-          var country = city.pais || {};
-          var query = [stop.nombre, city.nombre, country.nombre || "Colombia"]
-            .filter(Boolean).join(" ");
+          var query = stop.nombre || stop.ruta && stop.ruta.nombre || "Colombia";
+          var apiImage = [
+            stop.imagen, stop.image, stop.foto, stop.imageUrl,
+            route.imagen, route.image, route.foto, route.imageUrl
+          ].filter(function (image) {
+            return typeof image === "string" && image.trim();
+          })[0];
+          stop._galleryRequested = true;
+          stop._galleryLoading = true;
           activeRequests += 1;
 
-          apiService.searchCommonsImage(query).then(function (photo) {
-            if (isRelevantPhoto(photo, stop.nombre)) stop.fotoCommons = photo;
+          apiService.searchCommonsImages(query).then(function (photos) {
+            var gallery = (photos || []).filter(function (photo) {
+              return isRelevantPhoto(photo, stop.nombre);
+            }).slice(0, 5);
+            if (apiImage && gallery.length < 5) {
+              gallery.push({
+                url: apiImage,
+                page: "",
+                title: stop.nombre,
+                isRepresentative: true
+              });
+            }
+            stop.galeriaCommons = gallery;
+            stop.fotoCommons = gallery.filter(function (photo) {
+              return !photo.isRepresentative;
+            })[0] || null;
           }).catch(function () {
             failedRequests += 1;
           }).finally(function () {
+            stop._galleryLoading = false;
             activeRequests -= 1;
             if (nextIndex === pending.length && activeRequests === 0 && failedRequests) {
               $scope.errorImagenes = true;
@@ -631,6 +1344,9 @@
         updateMarkers();
         updateStorySelection();
       });
+      $scope.$watch("regionActual", function (region, previousRegion) {
+        if (region !== previousRegion) loadRoutes(region);
+      });
       $scope.$on("$destroy", function () {
         if (map) map.remove();
       });
@@ -639,6 +1355,8 @@
         initializeMap();
         loadStops();
         loadLanguages();
+        loadRoutes($scope.regionActual);
+        loadRouteCatalogs();
       });
     }
   ]);
