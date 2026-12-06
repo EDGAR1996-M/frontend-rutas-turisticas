@@ -23,26 +23,55 @@
           return asList(response.data, ["rutas", "content", "data"]);
         });
       },
+      getRoutesByCity: function (cityId) {
+        return $http.get(baseUrl + "/rutas/ciudad/" + encodeURIComponent(cityId))
+          .then(function (response) {
+            return asList(response.data, ["rutas", "content", "data"]);
+          });
+      },
       getCities: function () {
-        return $http.get(baseUrl + "/ciudades").then(function (response) {
+        return $http.get(baseUrl + "/ciudades/").then(function (response) {
           return asList(response.data, ["ciudades", "content", "data"]);
         });
       },
       getRouteTypes: function () {
-        return $http.get(baseUrl + "/tipos").then(function (response) {
+        return $http.get(baseUrl + "/tipos/").then(function (response) {
           return asList(response.data, ["tipos", "content", "data"]);
         });
       },
       saveRoute: function (route, routeId) {
-        var url = baseUrl + "/rutas/" + (routeId !== null && routeId !== undefined
-          ? encodeURIComponent(routeId)
-          : "");
-        return routeId !== null && routeId !== undefined
-          ? $http.put(url, route)
-          : $http.post(baseUrl + "/rutas", route);
+        if (routeId !== null && routeId !== undefined) {
+          var payload = {};
+          Object.keys(route).forEach(function (key) {
+            payload[key] = route[key];
+          });
+          payload.id = Number(routeId);
+          return $http.put(baseUrl + "/rutas/", payload);
+        }
+        return $http.post(baseUrl + "/rutas/", route);
       },
       deleteRoute: function (routeId) {
         return $http.delete(baseUrl + "/rutas/" + encodeURIComponent(routeId));
+      },
+      getStopsByRoute: function (routeId) {
+        return $http.get(baseUrl + "/paradas/ruta/" + encodeURIComponent(routeId))
+          .then(function (response) {
+            return asList(response.data, ["paradas", "content", "data"]);
+          });
+      },
+      saveStop: function (stop, stopId) {
+        if (stopId !== null && stopId !== undefined) {
+          var payload = {};
+          Object.keys(stop).forEach(function (key) {
+            payload[key] = stop[key];
+          });
+          payload.id = Number(stopId);
+          return $http.put(baseUrl + "/paradas/", payload);
+        }
+        return $http.post(baseUrl + "/paradas/", stop);
+      },
+      deleteStop: function (stopId) {
+        return $http.delete(baseUrl + "/paradas/" + encodeURIComponent(stopId));
       },
       getReviews: function (stopId) {
         return $http.get(baseUrl + "/paradas/" + encodeURIComponent(stopId) + "/resenas")

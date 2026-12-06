@@ -57,6 +57,34 @@
       navRestaurants: "Restaurantes", navRoutes: "Rutas",
       routesTitle: "Administrar rutas", routesLoading: "Cargando rutas...",
       routesEmpty: "No hay rutas disponibles para esta región.",
+      routeCityManager: "Administrar rutas por ciudad",
+      routeCitySelect: "Selecciona una ciudad",
+      routeCityPlaceholder: "Elige una ciudad",
+      routeCityRequired: "Selecciona una ciudad para consultar sus rutas.",
+      cityRoutesLoading: "Cargando rutas de la ciudad...",
+      cityRoutesEmpty: "Esta ciudad todavía no tiene rutas.",
+      cityRoutesError: "No se pudieron cargar las rutas de la ciudad.",
+      routeStopsSelect: "Ver paradas",
+      routeStopsTitle: "Paradas de la ruta",
+      routeStopsLoading: "Cargando paradas...",
+      routeStopsEmpty: "Esta ruta todavía no tiene paradas.",
+      routeStopsError: "No se pudieron cargar las paradas de esta ruta.",
+      stopCreate: "Agregar parada", stopEdit: "Modificar parada",
+      stopName: "Nombre de la parada", stopOrder: "Orden",
+      stopDescription: "Descripción", stopLatitude: "Latitud",
+      stopLongitude: "Longitud", stopTime: "Duración estimada (minutos)",
+      stopVerificationSource: "Fuente de verificación (HTTPS)",
+      stopSave: "Guardar parada", stopSaving: "Guardando parada...",
+      stopCancel: "Cancelar", stopDelete: "Eliminar parada",
+      stopDeleteConfirm: "¿Seguro que deseas eliminar esta parada?",
+      stopDeleteFailed: "La API no pudo eliminar la parada.",
+      stopSaved: "Parada guardada.", stopDeleted: "Parada eliminada.",
+      stopRequired: "Completa el nombre, el orden, la latitud y la longitud.",
+      stopOrderError: "El orden debe ser un número entero mayor que cero.",
+      stopCoordinatesError: "Ingresa coordenadas válidas para la parada.",
+      stopTimeError: "La duración debe ser un número entero mayor que cero.",
+      stopSourceError: "Agrega una fuente HTTPS válida para verificar la parada.",
+      stopRouteRequired: "Selecciona una ruta antes de administrar sus paradas.",
       routeCreate: "Agregar ruta", routeEdit: "Modificar ruta",
       routeName: "Nombre de la ruta", routeCity: "Ciudad", routeType: "Tipo de ruta",
       routeTrace: "Trazado en el mapa", routeTraceHelp: "Activa el trazado y haz clic en el mapa para agregar puntos.",
@@ -66,10 +94,12 @@
       routeSaving: "Guardando ruta...",
       routeCancel: "Cancelar", routeDelete: "Eliminar ruta", routeShowMap: "Ver ruta en el mapa",
       routeDeleteConfirm: "¿Seguro que deseas eliminar esta ruta?",
+      routeDeleteFailed: "La API no pudo eliminar la ruta; puede tener paradas asociadas.",
       routeSaved: "Ruta guardada.", routeSaveError: "No se pudo guardar la ruta.",
       routeLoadError: "No se pudieron cargar las rutas o catálogos.",
       routeRequired: "Completa el nombre, la ciudad y el tipo de ruta.",
       routeTraceError: "El trazado necesita al menos dos puntos válidos.",
+      routeTraceSourceError: "Agrega al menos dos puntos antes de guardar una fuente del trazado.",
       routeSourceError: "Agrega una fuente HTTPS válida para el trazado.",
       routeDrawing: "Haz clic en dos o más puntos del mapa para dibujar la ruta.",
       reviewsTitle: "Reseñas del lugar", reviewsLoading: "Cargando reseñas...",
@@ -441,12 +471,18 @@
       var restaurantRequestId = 0;
       var routeRequestId = 0;
       var reviewRequestId = 0;
+      var cityRoutesRequestId = 0;
+      var routeStopsRequestId = 0;
       var defaultCenter = [4.57, -74.29];
 
       $scope.paradas = [];
       $scope.rutas = [];
+      $scope.rutasCiudad = [];
       $scope.ciudades = [];
       $scope.tiposRuta = [];
+      $scope.ciudadSeleccionadaId = null;
+      $scope.rutaSeleccionada = null;
+      $scope.paradasRuta = [];
       $scope.idiomas = [];
       $scope.idiomaActual = "es";
       $scope.busqueda = "";
@@ -469,6 +505,16 @@
       $scope.mensajeRuta = "";
       $scope.routeForm = null;
       $scope.editingRouteId = null;
+      $scope.editingRouteMetadata = null;
+      $scope.cargandoRutasCiudad = false;
+      $scope.errorRutasCiudad = "";
+      $scope.cargandoParadasRuta = false;
+      $scope.errorParadasRuta = "";
+      $scope.stopForm = null;
+      $scope.editingStopId = null;
+      $scope.cargandoParada = false;
+      $scope.errorFormularioParada = "";
+      $scope.mensajeParada = "";
       $scope.dibujandoTrazado = false;
       $scope.errorCatalogosRuta = "";
       $scope.resenas = [];
@@ -598,27 +644,35 @@
       };
 
       $scope.iniciarRutaNueva = function () {
+        if (!$scope.ciudadSeleccionadaId) {
+          $scope.errorRutasCiudad = $scope.t("routeCityRequired");
+          return;
+        }
         $scope.editingRouteId = null;
+        $scope.editingRouteMetadata = null;
         $scope.dibujandoTrazado = false;
         $scope.routeForm = {
           nombre: "",
-          ciudadId: "",
+          ciudadId: $scope.ciudadSeleccionadaId,
           tipoId: "",
           trazado: [],
           fuenteTrazado: ""
         };
         $scope.errorFormularioRuta = "";
         $scope.mensajeRuta = "";
+        $scope.errorRutasCiudad = "";
         clearRouteDraft();
       };
 
       $scope.editarRuta = function (route) {
         if (!route) return;
+        $scope.seleccionarRutaGestion(route);
         $scope.editingRouteId = route.id;
+        $scope.editingRouteMetadata = angular.copy(route);
         $scope.dibujandoTrazado = false;
         $scope.routeForm = {
           nombre: route.nombre || "",
-          ciudadId: route.ciudad && route.ciudad.id || "",
+          ciudadId: route.ciudad && route.ciudad.id || $scope.ciudadSeleccionadaId,
           tipoId: route.tipo && route.tipo.id || "",
           trazado: getRoutePoints(route),
           fuenteTrazado: route.fuenteTrazado || ""
@@ -631,6 +685,7 @@
       $scope.cancelarEdicionRuta = function () {
         $scope.routeForm = null;
         $scope.editingRouteId = null;
+        $scope.editingRouteMetadata = null;
         $scope.dibujandoTrazado = false;
         $scope.errorFormularioRuta = "";
         clearRouteDraft();
@@ -693,7 +748,11 @@
           return;
         }
         var source = String(form.fuenteTrazado || "").trim();
-        if ((points.length >= 2 || source) && !isHttpsUrl(source)) {
+        if (source && points.length < 2) {
+          $scope.errorFormularioRuta = $scope.t("routeTraceSourceError");
+          return;
+        }
+        if (points.length >= 2 && !isHttpsUrl(source)) {
           $scope.errorFormularioRuta = $scope.t("routeSourceError");
           return;
         }
@@ -711,16 +770,28 @@
             };
           });
           payload.fuenteTrazado = source;
-        } else if (source) {
-          payload.fuenteTrazado = source;
+        }
+        if ($scope.editingRouteMetadata) {
+          payload.descripcion = $scope.editingRouteMetadata.descripcion || "";
+          payload.region = $scope.editingRouteMetadata.region || "";
+          payload.idiomasDisponibles = angular.copy(
+            $scope.editingRouteMetadata.idiomasDisponibles || []
+          );
+          payload.traducciones = angular.copy(
+            $scope.editingRouteMetadata.traducciones || {}
+          );
         }
 
         $scope.errorFormularioRuta = "";
         $scope.mensajeRuta = "";
         $scope.cargandoRutas = true;
-        apiService.saveRoute(payload, $scope.editingRouteId).then(function () {
+        var cityId = $scope.ciudadSeleccionadaId;
+        var editingRouteId = $scope.editingRouteId;
+        apiService.saveRoute(payload, editingRouteId).then(function (response) {
+          var savedRoute = response && response.data || {};
           $scope.mensajeRuta = $scope.t("routeSaved");
           $scope.cancelarEdicionRuta();
+          loadRoutesByCity(cityId, savedRoute.id || editingRouteId);
           loadRoutes($scope.regionActual);
           loadStops();
         }).catch(function (error) {
@@ -733,14 +804,191 @@
       $scope.eliminarRuta = function (route) {
         if (!route || !route.id || !window.confirm($scope.t("routeDeleteConfirm"))) return;
         $scope.errorRutas = "";
-        apiService.deleteRoute(route.id).then(function () {
+        var cityId = $scope.ciudadSeleccionadaId;
+        var selectedRouteId = $scope.rutaSeleccionada && $scope.rutaSeleccionada.id;
+        var routeToKeep = String(selectedRouteId) === String(route.id) ? null : selectedRouteId;
+        apiService.deleteRoute(route.id).then(function (response) {
+          if (response && response.data === false) {
+            $scope.errorRutas = $scope.t("routeDeleteFailed");
+            return;
+          }
           if (String($scope.editingRouteId) === String(route.id)) {
             $scope.cancelarEdicionRuta();
           }
+          if (String(selectedRouteId) === String(route.id)) {
+            $scope.rutaSeleccionada = null;
+            $scope.paradasRuta = [];
+            $scope.stopForm = null;
+          }
+          loadRoutesByCity(cityId, routeToKeep);
           loadRoutes($scope.regionActual);
           loadStops();
         }).catch(function (error) {
           $scope.errorRutas = getErrorMessage(error);
+        });
+      };
+
+      $scope.seleccionarCiudadGestion = function () {
+        $scope.rutasCiudad = [];
+        $scope.rutaSeleccionada = null;
+        $scope.paradasRuta = [];
+        $scope.stopForm = null;
+        $scope.editingStopId = null;
+        $scope.errorRutasCiudad = "";
+        $scope.errorParadasRuta = "";
+        $scope.mensajeRuta = "";
+        $scope.mensajeParada = "";
+        $scope.cancelarEdicionRuta();
+        if (!$scope.ciudadSeleccionadaId) return;
+        loadRoutesByCity($scope.ciudadSeleccionadaId, null);
+      };
+
+      $scope.seleccionarRutaGestion = function (route) {
+        $scope.rutaSeleccionada = route || null;
+        $scope.paradasRuta = [];
+        $scope.stopForm = null;
+        $scope.editingStopId = null;
+        $scope.errorParadasRuta = "";
+        $scope.errorFormularioParada = "";
+        $scope.mensajeParada = "";
+        if (!route || !route.id) return;
+        loadStopsByRoute(route.id);
+      };
+
+      $scope.iniciarParadaNueva = function () {
+        if (!$scope.rutaSeleccionada) {
+          $scope.errorParadasRuta = $scope.t("stopRouteRequired");
+          return;
+        }
+        var lastOrder = $scope.paradasRuta.reduce(function (maximum, stop) {
+          return Math.max(maximum, Number(stop.orden) || 0);
+        }, 0);
+        $scope.editingStopId = null;
+        $scope.stopForm = {
+          nombre: "",
+          orden: lastOrder + 1,
+          descripcion: "",
+          latitud: "",
+          longitud: "",
+          tiempo: "",
+          fuenteVerificacion: ""
+        };
+        $scope.errorFormularioParada = "";
+        $scope.mensajeParada = "";
+      };
+
+      $scope.editarParada = function (stop) {
+        if (!stop) return;
+        $scope.editingStopId = stop.id;
+        $scope.stopForm = {
+          nombre: stop.nombre || "",
+          orden: Number(stop.orden),
+          descripcion: stop.descripcion || "",
+          latitud: Number(stop.latitud),
+          longitud: Number(stop.longitud),
+          tiempo: stop.tiempo === null || stop.tiempo === undefined ? "" : Number(stop.tiempo),
+          fuenteVerificacion: stop.fuenteVerificacion || ""
+        };
+        $scope.errorFormularioParada = "";
+        $scope.mensajeParada = "";
+      };
+
+      $scope.cancelarEdicionParada = function () {
+        $scope.stopForm = null;
+        $scope.editingStopId = null;
+        $scope.errorFormularioParada = "";
+      };
+
+      $scope.guardarParada = function () {
+        if (!$scope.stopForm || !$scope.rutaSeleccionada) return;
+        var form = $scope.stopForm;
+        var name = String(form.nombre || "").trim();
+        var order = Number(form.orden);
+        var latitude = Number(form.latitud);
+        var longitude = Number(form.longitud);
+        var time = form.tiempo === "" || form.tiempo === null ? null : Number(form.tiempo);
+        var source = String(form.fuenteVerificacion || "").trim();
+
+        if (!name || name.length > 50 || !Number.isInteger(order) || order < 1 ||
+            form.latitud === "" || form.longitud === "") {
+          $scope.errorFormularioParada = $scope.t("stopRequired");
+          return;
+        }
+        if (!isValidCoordinate(latitude, longitude)) {
+          $scope.errorFormularioParada = $scope.t("stopCoordinatesError");
+          return;
+        }
+        if (time !== null && (!Number.isInteger(time) || time < 1)) {
+          $scope.errorFormularioParada = $scope.t("stopTimeError");
+          return;
+        }
+        if (!isHttpsUrl(source)) {
+          $scope.errorFormularioParada = $scope.t("stopSourceError");
+          return;
+        }
+
+        var selectedStop = $scope.editingStopId === null ? null
+          : $scope.paradasRuta.filter(function (stop) {
+            return String(stop.id) === String($scope.editingStopId);
+          })[0];
+        var translations = selectedStop && selectedStop.traducciones
+          ? angular.copy(selectedStop.traducciones)
+          : {};
+        translations.es = angular.extend({}, translations.es || {}, {
+          nombre: name,
+          descripcion: String(form.descripcion || "").trim()
+        });
+        var availableLanguages = selectedStop && Array.isArray(selectedStop.idiomasDisponibles)
+          ? selectedStop.idiomasDisponibles.slice()
+          : [];
+        if (availableLanguages.indexOf("es") === -1) availableLanguages.push("es");
+
+        var payload = {
+          orden: order,
+          nombre: name,
+          ruta: { id: Number($scope.rutaSeleccionada.id) },
+          longitud: longitude,
+          latitud: latitude,
+          tiempo: time,
+          descripcion: String(form.descripcion || "").trim(),
+          fuenteVerificacion: source,
+          idiomasDisponibles: availableLanguages,
+          traducciones: translations
+        };
+
+        $scope.errorFormularioParada = "";
+        $scope.mensajeParada = "";
+        $scope.cargandoParada = true;
+        var routeId = $scope.rutaSeleccionada.id;
+        apiService.saveStop(payload, $scope.editingStopId).then(function () {
+          $scope.mensajeParada = $scope.t("stopSaved");
+          $scope.cancelarEdicionParada();
+          loadStopsByRoute(routeId);
+          loadStops();
+        }).catch(function (error) {
+          $scope.errorFormularioParada = getErrorMessage(error);
+        }).finally(function () {
+          $scope.cargandoParada = false;
+        });
+      };
+
+      $scope.eliminarParada = function (stop) {
+        if (!stop || !stop.id || !window.confirm($scope.t("stopDeleteConfirm"))) return;
+        $scope.errorParadasRuta = "";
+        var routeId = $scope.rutaSeleccionada && $scope.rutaSeleccionada.id;
+        apiService.deleteStop(stop.id).then(function (response) {
+          if (response && response.data === false) {
+            $scope.errorParadasRuta = $scope.t("stopDeleteFailed");
+            return;
+          }
+          $scope.mensajeParada = $scope.t("stopDeleted");
+          if (String($scope.editingStopId) === String(stop.id)) {
+            $scope.cancelarEdicionParada();
+          }
+          if (routeId !== null && routeId !== undefined) loadStopsByRoute(routeId);
+          loadStops();
+        }).catch(function (error) {
+          $scope.errorParadasRuta = getErrorMessage(error);
         });
       };
 
@@ -1119,6 +1367,12 @@
         $scope.errorCatalogosRuta = "";
         apiService.getCities().then(function (cities) {
           $scope.ciudades = cities;
+          if ($scope.ciudadSeleccionadaId && !cities.some(function (city) {
+            return String(city.id) === String($scope.ciudadSeleccionadaId);
+          })) {
+            $scope.ciudadSeleccionadaId = null;
+            $scope.seleccionarCiudadGestion();
+          }
         }).catch(function (error) {
           $scope.errorCatalogosRuta = getErrorMessage(error);
         });
@@ -1126,6 +1380,54 @@
           $scope.tiposRuta = types;
         }).catch(function (error) {
           $scope.errorCatalogosRuta = getErrorMessage(error);
+        });
+      }
+
+      function loadRoutesByCity(cityId, selectedRouteId) {
+        if (!cityId) return;
+        var requestId = ++cityRoutesRequestId;
+        $scope.cargandoRutasCiudad = true;
+        $scope.errorRutasCiudad = "";
+        apiService.getRoutesByCity(cityId).then(function (routes) {
+          if (requestId !== cityRoutesRequestId ||
+              String($scope.ciudadSeleccionadaId) !== String(cityId)) return;
+          $scope.rutasCiudad = routes;
+          var selectedRoute = selectedRouteId === null || selectedRouteId === undefined
+            ? null
+            : routes.filter(function (route) {
+              return String(route.id) === String(selectedRouteId);
+            })[0];
+          $scope.seleccionarRutaGestion(selectedRoute || null);
+        }).catch(function (error) {
+          if (requestId === cityRoutesRequestId) {
+            $scope.errorRutasCiudad = getErrorMessage(error);
+          }
+        }).finally(function () {
+          if (requestId === cityRoutesRequestId) $scope.cargandoRutasCiudad = false;
+        });
+      }
+
+      function loadStopsByRoute(routeId) {
+        var requestId = ++routeStopsRequestId;
+        $scope.cargandoParadasRuta = true;
+        $scope.errorParadasRuta = "";
+        apiService.getStopsByRoute(routeId).then(function (stops) {
+          if (requestId !== routeStopsRequestId ||
+              !$scope.rutaSeleccionada ||
+              String($scope.rutaSeleccionada.id) !== String(routeId)) return;
+          $scope.paradasRuta = stops.slice().sort(function (first, second) {
+            var firstOrder = Number(first.orden);
+            var secondOrder = Number(second.orden);
+            if (!Number.isFinite(firstOrder)) firstOrder = Number.POSITIVE_INFINITY;
+            if (!Number.isFinite(secondOrder)) secondOrder = Number.POSITIVE_INFINITY;
+            return firstOrder - secondOrder;
+          });
+        }).catch(function (error) {
+          if (requestId === routeStopsRequestId) {
+            $scope.errorParadasRuta = getErrorMessage(error);
+          }
+        }).finally(function () {
+          if (requestId === routeStopsRequestId) $scope.cargandoParadasRuta = false;
         });
       }
 
