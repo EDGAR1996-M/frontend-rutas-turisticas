@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es" ng-app="rutasApp">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explora destinos turísticos de Colombia en varios idiomas.">
+  <title>Rutas Turísticas de Colombia</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body ng-controller="RutasController">
+  <nav class="navbar navbar-expand-lg navbar-dark site-navbar" ng-attr-aria-label="{{ t('menuLabel') }}">
+    <div class="container nav-container">
+      <a class="navbar-brand fw-bold" href="#inicio" ng-click="irASeccion('inicio', $event)"
+        ng-bind="t('brand')"></a>
+      <button class="nav-toggle" type="button" ng-click="alternarMenu()"
+        ng-attr-aria-label="{{ t('menuLabel') }}" ng-attr-aria-expanded="{{ menuAbierto }}"
+        aria-controls="site-menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div id="site-menu" class="site-menu" ng-class="{ 'is-open': menuAbierto }">
+        <div class="site-menu-links">
+          <a href="#inicio" ng-click="irASeccion('inicio', $event)" ng-bind="t('navHome')"></a>
+          <a href="#explorar" ng-click="irASeccion('explorar', $event)" ng-bind="t('navExplore')"></a>
+          <a href="#mapa" ng-click="irASeccion('mapa', $event)" ng-bind="t('navMap')"></a>
+          <a href="#historias" ng-click="irASeccion('historias', $event)" ng-bind="t('navStories')"></a>
+          <a href="#lugares" ng-click="irASeccion('lugares', $event)" ng-bind="t('navPlaces')"></a>
+        </div>
+        <div class="language-picker">
+          <label class="visually-hidden" for="language-select" ng-bind="t('language')"></label>
+          <select id="language-select" class="form-select form-select-sm"
+            ng-model="idiomaActual" ng-options="idioma.codigo as idioma.nombre for idioma in idiomas"
+            ng-change="cambioIdioma()" ng-attr-aria-label="{{ t('language') }}"></select>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4 py-lg-5">
+    <section id="inicio" class="hero mb-4">
+      <p class="eyebrow mb-2" ng-bind="t('eyebrow')"></p>
+      <h1 class="display-4 fw-bold" ng-bind="t('title')"></h1>
+      <p class="lead text-secondary mb-0" ng-bind="t('subtitle')"></p>
+    </section>
+
+    <section id="explorar" class="row g-2 mb-4" ng-attr-aria-label="{{ t('searchLabel') }}">
+      <div class="col-12 col-md">
+        <label class="visually-hidden" for="search-input" ng-bind="t('searchLabel')"></label>
+        <input id="search-input" class="form-control form-control-lg" type="search"
+          ng-model="busqueda" ng-attr-placeholder="{{ t('searchPlaceholder') }}">
+      </div>
+      <div class="col-12 col-md-4 col-lg-3">
+        <label class="visually-hidden" for="region-filter" ng-bind="t('regionLabel')"></label>
+        <select id="region-filter" class="form-select form-select-lg" ng-model="regionActual">
+          <option value="" ng-bind="t('allRegions')"></option>
+          <option ng-repeat="region in regiones()" value="{{ region }}">{{ region }}</option>
+        </select>
+      </div>
+    </section>
+
+    <section id="mapa" class="mb-5" aria-labelledby="map-title">
+      <div class="d-flex align-items-baseline justify-content-between mb-3">
+        <h2 id="map-title" class="h3 mb-0" ng-bind="t('mapTitle')"></h2>
+        <span class="text-secondary small" ng-bind="t('mapHint')"></span>
+      </div>
+      <div id="route-map" class="route-map" role="application"
+        ng-attr-aria-label="{{ t('mapTitle') }}"></div>
+      <p class="form-text mt-2" ng-bind="t('mapHelp')"></p>
+    </section>
+
+    <section id="historias" class="story-section mb-5" aria-labelledby="stories-title">
+      <div class="story-heading mb-3">
+        <p class="eyebrow mb-1" ng-bind="t('storyEyebrow')"></p>
+        <h2 id="stories-title" class="h3 mb-0" ng-bind="t('storiesTitle')"></h2>
+      </div>
+      <div ng-if="historiaSeleccionada">
+        <div class="alert alert-warning" ng-if="errorImagenes" role="status" ng-bind="t('imageSearchError')"></div>
+
+        <article class="story-feature">
+          <div class="story-feature-image">
+            <img ng-src="{{ imagenParada(historiaSeleccionada) }}"
+              alt="{{ textoParada(historiaSeleccionada, 'nombre') }}" loading="lazy">
+            <span class="story-region">{{ historiaSeleccionada.ruta.region || t('regionUnknown') }}</span>
+            <a class="photo-credit" ng-if="historiaSeleccionada.fotoCommons.page"
+              ng-href="{{ historiaSeleccionada.fotoCommons.page }}" target="_blank" rel="noopener noreferrer"
+              ng-bind="t('photoCredit')"></a>
+            <span class="photo-credit" ng-if="!historiaSeleccionada.fotoCommons"
+              ng-bind="t('photoReference')"></span>
+          </div>
+          <div class="story-copy">
+            <p class="story-location">
+              {{ historiaSeleccionada.ruta.ciudad.nombre || historiaSeleccionada.ruta.nombre }}
+            </p>
+            <h3 ng-bind="textoParada(historiaSeleccionada, 'nombre')"></h3>
+            <p class="story-narrative" ng-bind="historiaCorta(historiaSeleccionada)"></p>
+            <div class="route-experience" ng-if="historiaSeleccionada.detalleRuta">
+              <h4 class="route-experience-title" ng-bind="t('activitiesTitle')"></h4>
+              <ul class="activity-list">
+                <li ng-repeat="actividad in historiaSeleccionada.detalleRuta.activities track by $index"
+                  ng-bind="actividad"></li>
+              </ul>
+              <h4 class="route-experience-title" ng-bind="t('costTitle')"></h4>
+              <div class="route-price-grid">
+                <div class="route-price">
+                  <span ng-bind="t('individualPackage')"></span>
+                  <strong ng-bind="costoGrupo(historiaSeleccionada.detalleRuta, 1)"></strong>
+                </div>
+                <div class="route-price">
+                  <span ng-bind="t('familyPackage')"></span>
+                  <strong ng-bind="costoGrupo(historiaSeleccionada.detalleRuta, 4)"></strong>
+                </div>
+                <div class="route-price">
+                  <span ng-bind="t('businessPackage')"></span>
+                  <strong ng-bind="costoGrupo(historiaSeleccionada.detalleRuta, 10)"></strong>
+                </div>
+              </div>
+            </div>
+            <button class="btn btn-success" type="button" ng-if="tieneCoordenadas(historiaSeleccionada)"
+              ng-click="centrarParada(historiaSeleccionada)" ng-bind="t('viewMap')"></button>
+          </div>
+        </article>
+
+        <div class="story-gallery" role="group" ng-attr-aria-label="{{ t('moreStories') }}">
+          <button class="story-thumbnail" type="button"
+            ng-repeat="parada in paradasFiltradas() track by parada.id"
+            ng-class="{ 'is-active': historiaSeleccionada.id === parada.id }"
+            ng-click="seleccionarHistoria(parada)"
+            ng-attr-aria-label="{{ t('openStory') }}: {{ textoParada(parada, 'nombre') }}"
+            ng-attr-aria-pressed="{{ historiaSeleccionada.id === parada.id }}">
+            <img ng-src="{{ imagenParada(parada) }}" alt="" loading="lazy">
+            <span>{{ textoParada(parada, 'nombre') }}</span>
+          </button>
+        </div>
+      </div>
+      <p class="mb-0" ng-if="!historiaSeleccionada && cargando" ng-bind="t('loading')"></p>
+      <p class="mb-0" ng-if="!historiaSeleccionada && !cargando && !errorParadas"
+        ng-bind="t('empty')"></p>
+    </section>
+
+    <section id="lugares" aria-labelledby="stops-title">
+      <div class="d-flex align-items-baseline justify-content-between mb-3">
+        <h2 id="stops-title" class="h3 mb-0" ng-bind="t('stopsTitle')"></h2>
+        <span class="text-secondary">{{ paradasFiltradas().length }} {{ t('places') }}</span>
+      </div>
+      <div class="estimate-note mb-4">
+        <p class="mb-1" ng-bind="t('costIncludes')"></p>
+        <p class="mb-1" ng-bind="t('costExcludes')"></p>
+        <p class="mb-0" ng-bind="t('estimateDisclaimer')"></p>
+      </div>
+
+      <div class="alert alert-info" ng-if="cargando" role="status" ng-bind="t('loading')"></div>
+      <div class="alert alert-danger" ng-if="errorParadas" role="alert">{{ errorParadas }}</div>
+      <div class="alert alert-warning" ng-if="errorIdiomas" role="alert">{{ errorIdiomas }}</div>
+      <div class="alert alert-warning" ng-if="!cargando && !errorParadas && paradasFiltradas().length === 0"
+        ng-bind="t('empty')"></div>
+
+      <div class="row g-4">
+        <div class="col-12 col-md-6 col-xl-4" ng-repeat="parada in paradasFiltradas() track by parada.id">
+          <article class="card stop-card h-100">
+            <div class="stop-image-wrap">
+              <img class="stop-image" ng-src="{{ imagenParada(parada) }}"
+                alt="{{ textoParada(parada, 'nombre') }}" loading="lazy">
+              <a class="photo-credit" ng-if="parada.fotoCommons.page"
+                ng-href="{{ parada.fotoCommons.page }}" target="_blank" rel="noopener noreferrer"
+                ng-bind="t('photoCredit')"></a>
+              <span class="photo-credit" ng-if="!parada.fotoCommons" ng-bind="t('photoReference')"></span>
+            </div>
+            <div class="card-body d-flex flex-column">
+              <div class="d-flex justify-content-between gap-2 mb-2">
+                <span class="badge text-bg-success">{{ parada.ruta.region || t('regionUnknown') }}</span>
+                <span class="small text-secondary" ng-if="parada.tiempo">
+                  {{ parada.tiempo }} {{ t('minutes') }}
+                </span>
+              </div>
+              <h3 class="card-title h5" ng-bind="textoParada(parada, 'nombre')"></h3>
+              <p class="text-secondary mb-2">
+                <span ng-bind="t('route')"></span>: {{ parada.ruta.nombre || t('routeUnknown') }}
+              </p>
+              <p class="card-text stop-description" ng-bind="textoParada(parada, 'descripcion')"></p>
+              <div class="route-experience route-experience-card" ng-if="parada.detalleRuta">
+                <h4 class="route-experience-title" ng-bind="t('activitiesTitle')"></h4>
+                <ul class="activity-list">
+                  <li ng-repeat="actividad in parada.detalleRuta.activities track by $index"
+                    ng-bind="actividad"></li>
+                </ul>
+                <h4 class="route-experience-title" ng-bind="t('costTitle')"></h4>
+                <div class="route-price-grid">
+                  <div class="route-price">
+                    <span ng-bind="t('individualPackage')"></span>
+                    <strong ng-bind="costoGrupo(parada.detalleRuta, 1)"></strong>
+                  </div>
+                  <div class="route-price">
+                    <span ng-bind="t('familyPackage')"></span>
+                    <strong ng-bind="costoGrupo(parada.detalleRuta, 4)"></strong>
+                  </div>
+                  <div class="route-price">
+                    <span ng-bind="t('businessPackage')"></span>
+                    <strong ng-bind="costoGrupo(parada.detalleRuta, 10)"></strong>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-auto pt-3 d-flex align-items-center justify-content-between border-top">
+                <span class="small text-secondary" ng-if="tieneCoordenadas(parada)">
+                  {{ parada.latitud }}, {{ parada.longitud }}
+                </span>
+                <button class="btn btn-sm btn-outline-success" type="button" ng-if="tieneCoordenadas(parada)"
+                  ng-click="centrarParada(parada)"
+                  ng-bind="t('viewMap')"></button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+  <script src="app/app.js"></script>
+  <script src="app/services/apiService.js"></script>
+  <script src="app/services/routeDetailsService.js"></script>
+  <script src="app/controllers/rutasController.js"></script>
+</body>
+</html>
