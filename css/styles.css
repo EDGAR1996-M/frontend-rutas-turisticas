@@ -235,6 +235,11 @@ main > section[id] {
   gap: 1rem;
 }
 
+.managed-route.is-selected {
+  border-color: #315f9b;
+  box-shadow: inset 0 0 0 1px #315f9b;
+}
+
 .managed-route h3,
 .route-editor h3,
 .place-reviews h3 {
@@ -263,6 +268,63 @@ main > section[id] {
 
 .route-point-list li + li {
   margin-top: 0.25rem;
+}
+
+.route-stops-management {
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid rgba(23, 60, 53, 0.12);
+  border-radius: 0.85rem;
+  background: #f5f7f2;
+}
+
+.stop-management-list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stop-management-item,
+.stop-editor {
+  padding: 1rem;
+  border: 1px solid rgba(23, 60, 53, 0.12);
+  border-radius: 0.75rem;
+  background: #fff;
+}
+
+.stop-management-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.stop-management-details {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  min-width: 0;
+}
+
+.stop-order-badge {
+  display: grid;
+  flex: 0 0 2rem;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: #315f9b;
+  font-weight: 800;
+}
+
+.stop-management-details p {
+  overflow-wrap: anywhere;
+}
+
+.stop-editor h4 {
+  color: #173c35;
 }
 
 .place-review + .place-review {
@@ -816,6 +878,11 @@ main > section[id] {
 }
 
 @media (max-width: 767.98px) {
+  .stop-management-item {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
   .story-feature {
     grid-template-columns: 1fr;
   }

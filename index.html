@@ -75,21 +75,34 @@
 
     <section id="rutas" class="route-management mb-5" aria-labelledby="routes-title">
       <div class="route-management-heading mb-3">
-        <h2 id="routes-title" class="h3 mb-0" ng-bind="t('routesTitle')"></h2>
+        <h2 id="routes-title" class="h3 mb-0" ng-bind="t('routeCityManager')"></h2>
         <button class="btn btn-success" type="button" ng-click="iniciarRutaNueva()"
-          ng-bind="t('routeCreate')"></button>
+          ng-disabled="!ciudadSeleccionadaId" ng-bind="t('routeCreate')"></button>
       </div>
-      <div class="alert alert-info" ng-if="cargandoRutas" role="status" ng-bind="t('routesLoading')"></div>
-      <div class="alert alert-danger" ng-if="errorRutas" role="alert">{{ errorRutas }}</div>
+      <div class="mb-3">
+        <label class="form-label" for="management-city" ng-bind="t('routeCitySelect')"></label>
+        <select id="management-city" class="form-select" ng-model="ciudadSeleccionadaId"
+          ng-options="city.id as city.nombre for city in ciudades"
+          ng-change="seleccionarCiudadGestion()">
+          <option value="" ng-bind="t('routeCityPlaceholder')"></option>
+        </select>
+      </div>
       <div class="alert alert-warning" ng-if="errorCatalogosRuta" role="alert">
         {{ t('routeLoadError') }} {{ errorCatalogosRuta }}
       </div>
+      <div class="alert alert-danger" ng-if="errorRutas" role="alert" ng-bind="errorRutas"></div>
+      <div class="alert alert-danger" ng-if="errorRutasCiudad" role="alert"
+        ng-bind="errorRutasCiudad"></div>
       <div class="alert alert-success" ng-if="mensajeRuta" role="status" ng-bind="mensajeRuta"></div>
-      <div class="alert alert-secondary" ng-if="!cargandoRutas && !errorRutas && rutas.length === 0"
-        ng-bind="t('routesEmpty')"></div>
+      <div class="alert alert-info" ng-if="cargandoRutasCiudad" role="status"
+        ng-bind="t('cityRoutesLoading')"></div>
+      <div class="alert alert-secondary"
+        ng-if="ciudadSeleccionadaId && !cargandoRutasCiudad && !errorRutasCiudad && rutasCiudad.length === 0"
+        ng-bind="t('cityRoutesEmpty')"></div>
 
-      <div class="route-list" ng-if="rutas.length">
-        <article class="managed-route" ng-repeat="ruta in rutas track by ruta.id">
+      <div class="route-list" ng-if="rutasCiudad.length">
+        <article class="managed-route" ng-repeat="ruta in rutasCiudad track by ruta.id"
+          ng-class="{ 'is-selected': rutaSeleccionada && rutaSeleccionada.id === ruta.id }">
           <div class="managed-route-details">
             <h3 class="h5 mb-1" ng-bind="ruta.nombre"></h3>
             <p class="small text-secondary mb-1">
@@ -100,6 +113,10 @@
           </div>
           <div class="managed-route-actions">
             <button class="btn btn-sm btn-outline-primary" type="button"
+              ng-click="seleccionarRutaGestion(ruta)"
+              ng-attr-aria-pressed="{{ rutaSeleccionada && rutaSeleccionada.id === ruta.id }}"
+              ng-bind="t('routeStopsSelect')"></button>
+            <button class="btn btn-sm btn-outline-secondary" type="button"
               ng-click="verRutaEnMapa(ruta)" ng-bind="t('routeShowMap')"></button>
             <button class="btn btn-sm btn-outline-success" type="button"
               ng-click="editarRuta(ruta)" ng-bind="t('routeEdit')"></button>
@@ -114,14 +131,13 @@
         <div class="row g-3">
           <div class="col-12 col-md-4">
             <label class="form-label" for="route-name" ng-bind="t('routeName')"></label>
-            <input id="route-name" class="form-control" type="text" maxlength="160"
+            <input id="route-name" class="form-control" type="text" maxlength="50"
               ng-model="routeForm.nombre" required>
           </div>
           <div class="col-12 col-md-4">
             <label class="form-label" for="route-city" ng-bind="t('routeCity')"></label>
             <select id="route-city" class="form-select" ng-model="routeForm.ciudadId"
-              ng-options="city.id as city.nombre for city in ciudades" required>
-              <option value=""></option>
+              ng-options="city.id as city.nombre for city in ciudades" disabled required>
             </select>
           </div>
           <div class="col-12 col-md-4">
@@ -164,6 +180,99 @@
             ng-bind="t('routeCancel')"></button>
         </div>
       </form>
+
+      <section class="route-stops-management mt-4" ng-if="rutaSeleccionada"
+        aria-labelledby="route-stops-title">
+        <div class="route-management-heading mb-3">
+          <div>
+            <h3 id="route-stops-title" class="h4 mb-1" ng-bind="t('routeStopsTitle')"></h3>
+            <p class="text-secondary mb-0" ng-bind="rutaSeleccionada.nombre"></p>
+          </div>
+          <button class="btn btn-success" type="button" ng-click="iniciarParadaNueva()"
+            ng-bind="t('stopCreate')"></button>
+        </div>
+        <div class="alert alert-info" ng-if="cargandoParadasRuta" role="status"
+          ng-bind="t('routeStopsLoading')"></div>
+        <div class="alert alert-danger" ng-if="errorParadasRuta" role="alert"
+          ng-bind="errorParadasRuta"></div>
+        <div class="alert alert-success" ng-if="mensajeParada" role="status"
+          ng-bind="mensajeParada"></div>
+        <div class="alert alert-secondary"
+          ng-if="!cargandoParadasRuta && !errorParadasRuta && paradasRuta.length === 0"
+          ng-bind="t('routeStopsEmpty')"></div>
+        <ol class="stop-management-list" ng-if="paradasRuta.length">
+          <li class="stop-management-item" ng-repeat="parada in paradasRuta track by parada.id">
+            <div class="stop-management-details">
+              <span class="stop-order-badge">{{ parada.orden }}</span>
+              <div>
+                <h4 class="h6 mb-1" ng-bind="parada.nombre"></h4>
+                <p class="small text-secondary mb-1" ng-if="parada.descripcion"
+                  ng-bind="parada.descripcion"></p>
+                <p class="small text-secondary mb-0">
+                  {{ parada.latitud }}, {{ parada.longitud }}
+                  <span ng-if="parada.tiempo"> · {{ parada.tiempo }} {{ t('minutes') }}</span>
+                </p>
+              </div>
+            </div>
+            <div class="managed-route-actions">
+              <button class="btn btn-sm btn-outline-success" type="button"
+                ng-click="editarParada(parada)" ng-bind="t('stopEdit')"></button>
+              <button class="btn btn-sm btn-outline-danger" type="button"
+                ng-click="eliminarParada(parada)" ng-bind="t('stopDelete')"></button>
+            </div>
+          </li>
+        </ol>
+
+        <form class="stop-editor mt-3" ng-if="stopForm" ng-submit="guardarParada()" novalidate>
+          <h4 class="h5" ng-bind="editingStopId ? t('stopEdit') : t('stopCreate')"></h4>
+          <div class="row g-3">
+            <div class="col-12 col-md-8">
+              <label class="form-label" for="stop-name" ng-bind="t('stopName')"></label>
+              <input id="stop-name" class="form-control" type="text" maxlength="50"
+                ng-model="stopForm.nombre" required>
+            </div>
+            <div class="col-12 col-md-4">
+              <label class="form-label" for="stop-order" ng-bind="t('stopOrder')"></label>
+              <input id="stop-order" class="form-control" type="number" min="1" step="1"
+                ng-model="stopForm.orden" required>
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="stop-description" ng-bind="t('stopDescription')"></label>
+              <textarea id="stop-description" class="form-control" rows="3"
+                ng-model="stopForm.descripcion"></textarea>
+            </div>
+            <div class="col-12 col-md-3">
+              <label class="form-label" for="stop-latitude" ng-bind="t('stopLatitude')"></label>
+              <input id="stop-latitude" class="form-control" type="number" min="-90" max="90"
+                step="any" ng-model="stopForm.latitud" required>
+            </div>
+            <div class="col-12 col-md-3">
+              <label class="form-label" for="stop-longitude" ng-bind="t('stopLongitude')"></label>
+              <input id="stop-longitude" class="form-control" type="number" min="-180" max="180"
+                step="any" ng-model="stopForm.longitud" required>
+            </div>
+            <div class="col-12 col-md-3">
+              <label class="form-label" for="stop-time" ng-bind="t('stopTime')"></label>
+              <input id="stop-time" class="form-control" type="number" min="1" step="1"
+                ng-model="stopForm.tiempo">
+            </div>
+            <div class="col-12 col-md-3">
+              <label class="form-label" for="stop-source" ng-bind="t('stopVerificationSource')"></label>
+              <input id="stop-source" class="form-control" type="url" inputmode="url"
+                ng-model="stopForm.fuenteVerificacion" placeholder="https://..."
+                maxlength="500" required>
+            </div>
+          </div>
+          <div class="alert alert-danger mt-3" ng-if="errorFormularioParada" role="alert"
+            ng-bind="errorFormularioParada"></div>
+          <div class="d-flex flex-wrap gap-2 mt-3">
+            <button class="btn btn-success" type="submit" ng-disabled="cargandoParada"
+              ng-bind="cargandoParada ? t('stopSaving') : t('stopSave')"></button>
+            <button class="btn btn-outline-secondary" type="button" ng-click="cancelarEdicionParada()"
+              ng-bind="t('stopCancel')"></button>
+          </div>
+        </form>
+      </section>
     </section>
 
     <section id="historias" class="story-section mb-5" aria-labelledby="stories-title">
