@@ -3,9 +3,22 @@
 
   angular.module("rutasApp").factory("apiService", ["$http", "$q", function ($http, $q) {
     var baseUrl = (window.RUTAS_API_URL || "http://localhost:8080/api").replace(/\/$/, "");
+    var staticBaseUrl = baseUrl.replace(/\/api$/i, "");
+    var photoCatalogUrl = window.RUTAS_PHOTO_CATALOG_URL ||
+      staticBaseUrl + "/data/catalogo_fotos.json";
     var imageCache = {};
 
     return {
+      getPhotoCatalog: function () {
+        return $http.get(photoCatalogUrl).then(function (response) {
+          return response.data;
+        });
+      },
+      getCatalogImageUrl: function (imageUrl) {
+        if (typeof imageUrl !== "string" || !imageUrl.trim()) return "";
+        if (/^https?:\/\//i.test(imageUrl)) return imageUrl;
+        return staticBaseUrl + (imageUrl.charAt(0) === "/" ? imageUrl : "/" + imageUrl);
+      },
       getStops: function () {
         return $http.get(baseUrl + "/paradas/").then(function (response) {
           return asList(response.data, ["paradas", "content", "data"]);

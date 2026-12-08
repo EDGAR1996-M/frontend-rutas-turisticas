@@ -70,6 +70,55 @@
       </div>
       <div id="route-map" class="route-map" role="application"
         ng-attr-aria-label="{{ t('mapTitle') }}"></div>
+      <section class="map-landmark-panel mt-3" aria-labelledby="map-search-title">
+        <h3 id="map-search-title" class="h5 mb-2" ng-bind="t('mapSearchTitle')"></h3>
+        <form class="map-landmark-search" ng-submit="buscarLugaresEmblematicos()" novalidate>
+          <div class="map-landmark-city">
+            <label class="form-label" for="map-search-city" ng-bind="t('mapSearchCityLabel')"></label>
+            <select id="map-search-city" class="form-select" ng-model="ciudadMapaId"
+              ng-options="city.id as city.nombre for city in ciudades"
+              ng-change="cambioCiudadMapa()">
+              <option value="" ng-bind="t('mapSearchCityPlaceholder')"></option>
+            </select>
+          </div>
+          <div class="map-landmark-query">
+            <label class="form-label" for="map-search-query" ng-bind="t('mapSearchPlaceLabel')"></label>
+            <input id="map-search-query" class="form-control" type="search" maxlength="100"
+              ng-model="busquedaLugarMapa" ng-change="limpiarResultadosBusquedaMapa()"
+              ng-attr-placeholder="{{ t('mapSearchPlacePlaceholder') }}">
+          </div>
+          <button class="btn btn-success map-landmark-submit" type="submit"
+            ng-disabled="cargandoLugaresMapa || !busquedaLugarMapa || busquedaLugarMapa.length < 2">
+            <span ng-bind="cargandoLugaresMapa ? t('mapSearchLoading') : t('mapSearchButton')"></span>
+          </button>
+        </form>
+        <p class="small text-secondary mt-2 mb-0" ng-bind="t('mapSearchHelp')"></p>
+        <p class="small text-secondary mt-2 mb-0"
+          ng-if="busquedaLugarMapa && busquedaLugarMapa.length < 2"
+          ng-bind="t('mapSearchQueryRequired')"></p>
+        <div class="alert alert-danger mt-2 mb-0" ng-if="errorLugaresMapa" role="alert"
+          ng-bind="errorLugaresMapa"></div>
+        <p class="small text-secondary mt-2 mb-0" ng-if="cargandoLugaresMapa" role="status"
+          ng-bind="t('mapSearchLoading')"></p>
+        <p class="small text-secondary mt-2 mb-0" ng-if="busquedaMapaEjecutada &&
+          !cargandoLugaresMapa && !errorLugaresMapa && !resultadosLugaresMapa.length"
+          role="status" ng-bind="t('mapSearchEmpty')"></p>
+        <ul class="map-landmark-results list-unstyled mt-3 mb-0" ng-if="resultadosLugaresMapa.length"
+          ng-attr-aria-label="{{ t('mapSearchTitle') }}">
+          <li class="map-landmark-result" ng-repeat="place in resultadosLugaresMapa track by place.id">
+            <button class="map-landmark-result-focus" type="button"
+              ng-click="centrarLugarMapa(place)">
+              <strong ng-bind="place.name"></strong>
+              <span class="small text-secondary" ng-if="place.category" ng-bind="place.category"></span>
+              <span class="small text-secondary" ng-if="place.distanceMeters !== null">
+                {{ formatoDistancia(place.distanceMeters) }}
+              </span>
+            </button>
+            <a class="small map-landmark-source" ng-href="{{ place.sourceUrl }}"
+              target="_blank" rel="noopener noreferrer" ng-bind="t('mapSearchSource')"></a>
+          </li>
+        </ul>
+      </section>
       <p class="form-text mt-2" ng-bind="t('mapHelp')"></p>
     </section>
 
@@ -87,6 +136,31 @@
           <option value="" ng-bind="t('routeCityPlaceholder')"></option>
         </select>
       </div>
+      <section class="city-photo-gallery mb-3" ng-if="ciudadSeleccionadaId"
+        ng-attr-aria-label="{{ t('galleryTitle') }}: {{ nombreCiudadSeleccionada() }}">
+        <h3 class="h5 mb-2">{{ t('galleryTitle') }} · {{ nombreCiudadSeleccionada() }}</h3>
+        <p class="small text-secondary mb-2" ng-if="cargandoCatalogoFotos" ng-bind="t('galleryLoading')"></p>
+        <div class="alert alert-warning py-2" ng-if="errorCatalogoFotos" role="alert"
+          ng-bind="errorCatalogoFotos"></div>
+        <p class="small text-secondary mb-2"
+          ng-if="!cargandoCatalogoFotos && !errorCatalogoFotos && !fotosCiudadSeleccionada().length"
+          ng-bind="t('galleryEmpty')"></p>
+        <div class="city-photo-grid" ng-if="fotosCiudadSeleccionada().length">
+          <figure class="city-photo-card"
+            ng-repeat="foto in fotosCiudadSeleccionada() track by $index">
+            <a ng-href="{{ foto.page }}" target="_blank" rel="noopener noreferrer"
+              ng-attr-aria-label="{{ foto.title }}">
+              <img ng-src="{{ foto.url }}" alt="{{ foto.title }}" loading="lazy">
+            </a>
+            <figcaption>
+              <span class="city-photo-title">{{ foto.title }}</span>
+              <span ng-if="foto.author">{{ foto.author }}</span>
+              <a ng-if="foto.licenseUrl" ng-href="{{ foto.licenseUrl }}"
+                target="_blank" rel="noopener noreferrer">{{ foto.license }}</a>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
       <div class="alert alert-warning" ng-if="errorCatalogosRuta" role="alert">
         {{ t('routeLoadError') }} {{ errorCatalogosRuta }}
       </div>
@@ -191,6 +265,34 @@
           <button class="btn btn-success" type="button" ng-click="iniciarParadaNueva()"
             ng-bind="t('stopCreate')"></button>
         </div>
+        <section class="route-photo-gallery mb-3"
+          ng-if="!cargandoParadasRuta && !errorParadasRuta && paradasRuta.length"
+          ng-attr-aria-label="{{ t('routeGalleryTitle') }}: {{ rutaSeleccionada.nombre }}">
+          <h4 class="h5 mb-2">{{ t('routeGalleryTitle') }} · {{ rutaSeleccionada.nombre }}</h4>
+          <p class="small text-secondary mb-2" ng-if="cargandoCatalogoFotos &&
+            !fotosRutaSeleccionada.length" ng-bind="t('galleryLoading')"></p>
+          <p class="small text-secondary mb-2" ng-if="!cargandoCatalogoFotos &&
+            !errorCatalogoFotos &&
+            !fotosRutaSeleccionada.length" ng-bind="t('routeGalleryEmpty')"></p>
+          <div class="city-photo-grid" ng-if="fotosRutaSeleccionada.length">
+            <figure class="city-photo-card route-photo-card"
+              ng-repeat="foto in fotosRutaSeleccionada track by foto.url">
+              <a ng-href="{{ foto.page }}" target="_blank" rel="noopener noreferrer"
+                ng-attr-aria-label="{{ foto.title }} · {{ foto.stopName }}">
+                <img ng-src="{{ foto.url }}" alt="{{ foto.title }} · {{ foto.stopName }}"
+                  loading="lazy">
+              </a>
+              <figcaption>
+                <span class="route-photo-stop" ng-bind="foto.stopName"></span>
+                <span class="city-photo-title" ng-bind="foto.title"></span>
+                <span ng-if="foto.author" ng-bind="foto.author"></span>
+                <a ng-if="foto.licenseUrl" ng-href="{{ foto.licenseUrl }}"
+                  target="_blank" rel="noopener noreferrer">{{ foto.license }}</a>
+                <span ng-if="foto.license && !foto.licenseUrl" ng-bind="foto.license"></span>
+              </figcaption>
+            </figure>
+          </div>
+        </section>
         <div class="alert alert-info" ng-if="cargandoParadasRuta" role="status"
           ng-bind="t('routeStopsLoading')"></div>
         <div class="alert alert-danger" ng-if="errorParadasRuta" role="alert"
@@ -293,8 +395,11 @@
             </button>
             <span class="story-region">{{ regionParada(historiaSeleccionada) || t('regionUnknown') }}</span>
             <a class="photo-credit" ng-if="fotoActual(historiaSeleccionada).page"
-              ng-href="{{ fotoActual(historiaSeleccionada).page }}" target="_blank" rel="noopener noreferrer"
-              ng-bind="t('photoCredit')"></a>
+              ng-href="{{ fotoActual(historiaSeleccionada).page }}" target="_blank" rel="noopener noreferrer">
+              {{ t('photoCredit') }}<span ng-if="fotoActual(historiaSeleccionada).author">
+                · {{ fotoActual(historiaSeleccionada).author }}</span>
+              <span ng-if="fotoActual(historiaSeleccionada).license">
+                · {{ fotoActual(historiaSeleccionada).license }}</span></a>
             <span class="photo-credit" ng-if="fotoActual(historiaSeleccionada).isRepresentative"
               ng-bind="t('photoReference')"></span>
           </div>
@@ -500,8 +605,11 @@
               <img class="stop-image" ng-if="!tieneCoordenadas(parada)" ng-src="{{ fotoPrincipal(parada) }}"
                 alt="{{ textoParada(parada, 'nombre') }}" loading="lazy">
               <a class="photo-credit" ng-if="fotoActual(parada).page"
-                ng-href="{{ fotoActual(parada).page }}" target="_blank" rel="noopener noreferrer"
-                ng-bind="t('photoCredit')"></a>
+                  ng-href="{{ fotoActual(parada).page }}" target="_blank" rel="noopener noreferrer">
+                  {{ t('photoCredit') }}<span ng-if="fotoActual(parada).author">
+                  · {{ fotoActual(parada).author }}</span>
+                <span ng-if="fotoActual(parada).license">
+                  · {{ fotoActual(parada).license }}</span></a>
               <span class="photo-credit" ng-if="fotoActual(parada).isRepresentative"
                 ng-bind="t('photoReference')"></span>
             </div>

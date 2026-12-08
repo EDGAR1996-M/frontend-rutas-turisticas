@@ -121,6 +121,19 @@
       regionLabel: "Filtrar por región", allRegions: "Todas las regiones",
       mapTitle: "Mapa de destinos", mapHint: "Selecciona un marcador para ver el lugar",
       mapHelp: "Los marcadores se muestran cuando la parada incluye coordenadas válidas.",
+      mapSearchTitle: "Buscar lugares emblemáticos",
+      mapSearchCityLabel: "Ciudad",
+      mapSearchCityPlaceholder: "Elige una ciudad",
+      mapSearchPlaceLabel: "Lugar emblemático o tipo de lugar",
+      mapSearchPlacePlaceholder: "Ej.: Monserrate, museo o plaza",
+      mapSearchButton: "Buscar lugares emblemáticos",
+      mapSearchHelp: "Busca monumentos, parques y otros sitios de OpenStreetMap mediante Photon. Verifica ubicación y acceso antes de visitar.",
+      mapSearchLoading: "Buscando lugares emblemáticos...",
+      mapSearchEmpty: "No se encontraron lugares para esta búsqueda en la ciudad.",
+      mapSearchError: "No se pudo consultar OpenStreetMap. Intenta de nuevo más tarde.",
+      mapSearchCityRequired: "Selecciona la ciudad en la que quieres buscar.",
+      mapSearchQueryRequired: "Escribe al menos dos caracteres para buscar.",
+      mapSearchSource: "Ver en OpenStreetMap",
       stopsTitle: "Paradas turísticas", places: "lugares", loading: "Cargando destinos...",
       empty: "No hay destinos que coincidan con la búsqueda.",
       storyEyebrow: "Relatos de viaje", storiesTitle: "Historias y descripciones",
@@ -128,6 +141,8 @@
       photoCredit: "Ver foto y licencia en Wikimedia Commons",
       photoReference: "Imagen representativa",
       galleryTitle: "Galería del lugar y la ruta",
+      routeGalleryTitle: "Galería de la ruta",
+      routeGalleryEmpty: "Esta ruta todavía no tiene fotos verificadas en el catálogo.",
       galleryLoading: "Buscando fotografías del lugar...",
       galleryEmpty: "No hay más fotografías verificadas para este lugar.",
       restaurantsTitle: "Restaurantes cercanos",
@@ -165,6 +180,19 @@
       regionLabel: "Filter by region", allRegions: "All regions",
       mapTitle: "Destination map", mapHint: "Select a marker to see the place",
       mapHelp: "Markers appear when a stop has valid coordinates.",
+      mapSearchTitle: "Search landmarks",
+      mapSearchCityLabel: "City",
+      mapSearchCityPlaceholder: "Choose a city",
+      mapSearchPlaceLabel: "Landmark or place type",
+      mapSearchPlacePlaceholder: "E.g. Monserrate, museum or plaza",
+      mapSearchButton: "Search the map",
+      mapSearchHelp: "Search OpenStreetMap for monuments, parks and other places through Photon. Verify location and access before visiting.",
+      mapSearchLoading: "Searching for landmarks...",
+      mapSearchEmpty: "No places were found for this search in the city.",
+      mapSearchError: "Could not search OpenStreetMap. Please try again later.",
+      mapSearchCityRequired: "Choose the city you want to search in.",
+      mapSearchQueryRequired: "Enter at least two characters to search.",
+      mapSearchSource: "View on OpenStreetMap",
       stopsTitle: "Tourist spots", places: "places", loading: "Loading destinations...",
       empty: "No destinations match your search.",
       storyEyebrow: "Travel stories", storiesTitle: "Stories and descriptions",
@@ -172,6 +200,8 @@
       photoCredit: "View photo and license on Wikimedia Commons",
       photoReference: "Representative image",
       galleryTitle: "Place and route gallery",
+      routeGalleryTitle: "Route gallery",
+      routeGalleryEmpty: "This route does not have verified photos in the catalog yet.",
       galleryLoading: "Searching for place photos...",
       galleryEmpty: "No additional verified photos were found for this place.",
       restaurantsTitle: "Nearby restaurants",
@@ -209,6 +239,19 @@
       regionLabel: "Filtrer par région", allRegions: "Toutes les régions",
       mapTitle: "Carte des destinations", mapHint: "Sélectionnez un marqueur pour voir le lieu",
       mapHelp: "Les marqueurs s'affichent lorsque l'étape possède des coordonnées valides.",
+      mapSearchTitle: "Rechercher des lieux emblématiques",
+      mapSearchCityLabel: "Ville",
+      mapSearchCityPlaceholder: "Choisir une ville",
+      mapSearchPlaceLabel: "Lieu emblématique ou type de lieu",
+      mapSearchPlacePlaceholder: "Ex. Monserrate, musée ou place",
+      mapSearchButton: "Rechercher sur la carte",
+      mapSearchHelp: "Recherchez des monuments, parcs et autres lieux OpenStreetMap avec Photon. Vérifiez l’emplacement et l’accès avant la visite.",
+      mapSearchLoading: "Recherche de lieux emblématiques...",
+      mapSearchEmpty: "Aucun lieu trouvé pour cette recherche dans la ville.",
+      mapSearchError: "Impossible de consulter OpenStreetMap. Réessayez plus tard.",
+      mapSearchCityRequired: "Choisissez la ville où effectuer la recherche.",
+      mapSearchQueryRequired: "Saisissez au moins deux caractères.",
+      mapSearchSource: "Voir sur OpenStreetMap",
       stopsTitle: "Sites touristiques", places: "lieux", loading: "Chargement des destinations...",
       empty: "Aucune destination ne correspond à votre recherche.",
       storyEyebrow: "Récits de voyage", storiesTitle: "Histoires et descriptions",
@@ -216,6 +259,8 @@
       photoCredit: "Voir la photo et sa licence sur Wikimedia Commons",
       photoReference: "Image représentative",
       galleryTitle: "Galerie du lieu et de l’itinéraire",
+      routeGalleryTitle: "Galerie de l’itinéraire",
+      routeGalleryEmpty: "Aucune photo vérifiée n’est encore disponible pour cet itinéraire.",
       galleryLoading: "Recherche de photos du lieu...",
       galleryEmpty: "Aucune autre photo vérifiée n’a été trouvée.",
       restaurantsTitle: "Restaurants à proximité",
@@ -253,6 +298,19 @@
       regionLabel: "Filtrar por região", allRegions: "Todas as regiões",
       mapTitle: "Mapa de destinos", mapHint: "Selecione um marcador para ver o lugar",
       mapHelp: "Os marcadores aparecem quando a parada tem coordenadas válidas.",
+      mapSearchTitle: "Buscar pontos emblemáticos",
+      mapSearchCityLabel: "Cidade",
+      mapSearchCityPlaceholder: "Escolha uma cidade",
+      mapSearchPlaceLabel: "Ponto emblemático ou tipo de lugar",
+      mapSearchPlacePlaceholder: "Ex.: Monserrate, museu ou praça",
+      mapSearchButton: "Buscar no mapa",
+      mapSearchHelp: "Busque monumentos, parques e outros locais do OpenStreetMap via Photon. Verifique a localização e o acesso antes da visita.",
+      mapSearchLoading: "Buscando pontos emblemáticos...",
+      mapSearchEmpty: "Nenhum lugar foi encontrado para esta busca na cidade.",
+      mapSearchError: "Não foi possível consultar o OpenStreetMap. Tente novamente mais tarde.",
+      mapSearchCityRequired: "Escolha a cidade onde deseja pesquisar.",
+      mapSearchQueryRequired: "Digite pelo menos dois caracteres.",
+      mapSearchSource: "Ver no OpenStreetMap",
       stopsTitle: "Pontos turísticos", places: "lugares", loading: "Carregando destinos...",
       empty: "Nenhum destino corresponde à busca.",
       storyEyebrow: "Relatos de viagem", storiesTitle: "Histórias e descrições",
@@ -260,6 +318,8 @@
       photoCredit: "Ver foto e licença no Wikimedia Commons",
       photoReference: "Imagem representativa",
       galleryTitle: "Galeria do local e da rota",
+      routeGalleryTitle: "Galeria da rota",
+      routeGalleryEmpty: "Esta rota ainda não tem fotos verificadas no catálogo.",
       galleryLoading: "Buscando fotos do local...",
       galleryEmpty: "Não foram encontradas outras fotos verificadas.",
       restaurantsTitle: "Restaurantes próximos",
@@ -297,6 +357,19 @@
       regionLabel: "تصفية حسب المنطقة", allRegions: "كل المناطق",
       mapTitle: "خريطة الوجهات", mapHint: "اختر علامة لرؤية المكان",
       mapHelp: "تظهر العلامات عندما تحتوي المحطة على إحداثيات صحيحة.",
+      mapSearchTitle: "البحث عن معالم بارزة",
+      mapSearchCityLabel: "المدينة",
+      mapSearchCityPlaceholder: "اختر مدينة",
+      mapSearchPlaceLabel: "معلم أو نوع المكان",
+      mapSearchPlacePlaceholder: "مثال: مونسيرات أو متحف أو ساحة",
+      mapSearchButton: "ابحث في الخريطة",
+      mapSearchHelp: "ابحث عن المعالم والحدائق في OpenStreetMap عبر Photon. تحقق من الموقع وإمكانية الوصول قبل الزيارة.",
+      mapSearchLoading: "جارٍ البحث عن المعالم...",
+      mapSearchEmpty: "لم يتم العثور على أماكن مطابقة في المدينة.",
+      mapSearchError: "تعذر البحث في OpenStreetMap. حاول مرة أخرى لاحقًا.",
+      mapSearchCityRequired: "اختر المدينة التي تريد البحث فيها.",
+      mapSearchQueryRequired: "أدخل حرفين على الأقل للبحث.",
+      mapSearchSource: "عرض على OpenStreetMap",
       stopsTitle: "المعالم السياحية", places: "أماكن", loading: "جارٍ تحميل الوجهات...",
       empty: "لا توجد وجهات تطابق البحث.",
       storyEyebrow: "حكايات السفر", storiesTitle: "قصص وأوصاف",
@@ -304,6 +377,8 @@
       photoCredit: "عرض الصورة والترخيص في ويكيميديا كومنز",
       photoReference: "صورة تمثيلية",
       galleryTitle: "معرض صور المكان والمسار",
+      routeGalleryTitle: "معرض صور المسار",
+      routeGalleryEmpty: "لا تتوفر صور موثقة لهذا المسار في الكتالوج بعد.",
       galleryLoading: "جارٍ البحث عن صور للمكان...",
       galleryEmpty: "لم يتم العثور على صور إضافية موثقة.",
       restaurantsTitle: "مطاعم قريبة",
@@ -341,6 +416,19 @@
       regionLabel: "按地区筛选", allRegions: "所有地区",
       mapTitle: "目的地地图", mapHint: "选择标记查看地点",
       mapHelp: "站点包含有效坐标时会显示地图标记。",
+      mapSearchTitle: "搜索知名地标",
+      mapSearchCityLabel: "城市",
+      mapSearchCityPlaceholder: "选择城市",
+      mapSearchPlaceLabel: "地标或地点类型",
+      mapSearchPlacePlaceholder: "例如：蒙塞拉特、博物馆或广场",
+      mapSearchButton: "在地图上搜索",
+      mapSearchHelp: "通过 Photon 搜索 OpenStreetMap 中记录的纪念碑、公园和其他地点。访问前请核实位置和通行情况。",
+      mapSearchLoading: "正在搜索地标...",
+      mapSearchEmpty: "该城市未找到符合条件的地点。",
+      mapSearchError: "无法查询 OpenStreetMap，请稍后重试。",
+      mapSearchCityRequired: "请选择要搜索的城市。",
+      mapSearchQueryRequired: "请输入至少两个字符。",
+      mapSearchSource: "在 OpenStreetMap 中查看",
       stopsTitle: "旅游景点", places: "个地点", loading: "正在加载目的地...",
       empty: "没有符合搜索条件的目的地。",
       storyEyebrow: "旅行故事", storiesTitle: "故事与介绍",
@@ -348,6 +436,8 @@
       photoCredit: "在维基共享资源查看图片和许可",
       photoReference: "代表性图片",
       galleryTitle: "景点与路线照片库",
+      routeGalleryTitle: "路线照片库",
+      routeGalleryEmpty: "目录中暂时没有此路线的已核实照片。",
       galleryLoading: "正在搜索景点照片...",
       galleryEmpty: "未找到更多经过核实的照片。",
       restaurantsTitle: "附近餐厅",
@@ -385,6 +475,19 @@
       regionLabel: "क्षेत्र के अनुसार फ़िल्टर करें", allRegions: "सभी क्षेत्र",
       mapTitle: "गंतव्य मानचित्र", mapHint: "स्थान देखने के लिए मार्कर चुनें",
       mapHelp: "वैध निर्देशांक होने पर मानचित्र मार्कर दिखाई देंगे।",
+      mapSearchTitle: "प्रमुख स्थल खोजें",
+      mapSearchCityLabel: "शहर",
+      mapSearchCityPlaceholder: "शहर चुनें",
+      mapSearchPlaceLabel: "प्रमुख स्थल या स्थान का प्रकार",
+      mapSearchPlacePlaceholder: "जैसे: मोंसेराते, संग्रहालय या चौक",
+      mapSearchButton: "मानचित्र पर खोजें",
+      mapSearchHelp: "Photon के माध्यम से OpenStreetMap में दर्ज स्मारक, पार्क और अन्य स्थान खोजें। जाने से पहले स्थान और पहुँच की जाँच करें।",
+      mapSearchLoading: "प्रमुख स्थल खोजे जा रहे हैं...",
+      mapSearchEmpty: "इस शहर में इस खोज के लिए कोई स्थान नहीं मिला।",
+      mapSearchError: "OpenStreetMap से खोज नहीं हो सकी। बाद में फिर प्रयास करें।",
+      mapSearchCityRequired: "खोजने के लिए शहर चुनें।",
+      mapSearchQueryRequired: "खोज के लिए कम से कम दो अक्षर लिखें।",
+      mapSearchSource: "OpenStreetMap पर देखें",
       stopsTitle: "पर्यटक स्थल", places: "स्थान", loading: "गंतव्य लोड हो रहे हैं...",
       empty: "आपकी खोज से मेल खाने वाला कोई गंतव्य नहीं है।",
       storyEyebrow: "यात्रा की कहानियाँ", storiesTitle: "कहानियाँ और विवरण",
@@ -392,6 +495,8 @@
       photoCredit: "Wikimedia Commons पर फ़ोटो और लाइसेंस देखें",
       photoReference: "प्रतिनिधि चित्र",
       galleryTitle: "स्थान और मार्ग की फ़ोटो गैलरी",
+      routeGalleryTitle: "मार्ग की फ़ोटो गैलरी",
+      routeGalleryEmpty: "इस मार्ग के लिए कैटलॉग में अभी सत्यापित फ़ोटो नहीं हैं।",
       galleryLoading: "स्थान की फ़ोटो खोजी जा रही हैं...",
       galleryEmpty: "इस स्थान की अन्य सत्यापित फ़ोटो नहीं मिलीं।",
       restaurantsTitle: "आस-पास के रेस्तराँ",
@@ -429,6 +534,19 @@
       regionLabel: "Chuja kwa kanda", allRegions: "Kanda zote",
       mapTitle: "Ramani ya maeneo", mapHint: "Chagua alama ili kuona eneo",
       mapHelp: "Alama huonekana kituo kinapokuwa na viwianishi sahihi.",
+      mapSearchTitle: "Tafuta vivutio maarufu",
+      mapSearchCityLabel: "Jiji",
+      mapSearchCityPlaceholder: "Chagua jiji",
+      mapSearchPlaceLabel: "Kivutio au aina ya eneo",
+      mapSearchPlacePlaceholder: "Mfano: Monserrate, makumbusho au uwanja",
+      mapSearchButton: "Tafuta kwenye ramani",
+      mapSearchHelp: "Tafuta makaburi, bustani na maeneo mengine ya OpenStreetMap kupitia Photon. Hakiki eneo na ufikivu kabla ya kutembelea.",
+      mapSearchLoading: "Inatafuta vivutio...",
+      mapSearchEmpty: "Hakuna maeneo yaliyopatikana kwa utafutaji huu jijini.",
+      mapSearchError: "Imeshindwa kutafuta kwenye OpenStreetMap. Jaribu tena baadaye.",
+      mapSearchCityRequired: "Chagua jiji la kutafuta.",
+      mapSearchQueryRequired: "Andika angalau herufi mbili ili kutafuta.",
+      mapSearchSource: "Tazama kwenye OpenStreetMap",
       stopsTitle: "Vivutio vya utalii", places: "maeneo", loading: "Inapakia maeneo...",
       empty: "Hakuna maeneo yanayolingana na utafutaji wako.",
       storyEyebrow: "Hadithi za safari", storiesTitle: "Hadithi na maelezo",
@@ -436,6 +554,8 @@
       photoCredit: "Tazama picha na leseni kwenye Wikimedia Commons",
       photoReference: "Picha ya uwakilishi",
       galleryTitle: "Matunzio ya picha ya eneo na njia",
+      routeGalleryTitle: "Matunzio ya picha ya njia",
+      routeGalleryEmpty: "Bado hakuna picha zilizothibitishwa za njia hii kwenye katalogi.",
       galleryLoading: "Inatafuta picha za eneo...",
       galleryEmpty: "Hakuna picha nyingine zilizothibitishwa zilizopatikana.",
       restaurantsTitle: "Migahawa iliyo karibu",
@@ -464,6 +584,7 @@
     function ($scope, $timeout, apiService, routeDetailsService, nearbyPlacesService) {
       var map;
       var markerLayer;
+      var landmarkLayer;
       var restaurantLayer;
       var routeLayer;
       var touristRouteLayer;
@@ -473,6 +594,10 @@
       var reviewRequestId = 0;
       var cityRoutesRequestId = 0;
       var routeStopsRequestId = 0;
+      var landmarkRequestId = 0;
+      var photoCatalogPromise = null;
+      var catalogPhotosByCityId = {};
+      var catalogPhotosByStopId = {};
       var defaultCenter = [4.57, -74.29];
 
       $scope.paradas = [];
@@ -481,11 +606,18 @@
       $scope.ciudades = [];
       $scope.tiposRuta = [];
       $scope.ciudadSeleccionadaId = null;
+      $scope.ciudadMapaId = null;
       $scope.rutaSeleccionada = null;
       $scope.paradasRuta = [];
+      $scope.fotosRutaSeleccionada = [];
       $scope.idiomas = [];
       $scope.idiomaActual = "es";
       $scope.busqueda = "";
+      $scope.busquedaLugarMapa = "";
+      $scope.resultadosLugaresMapa = [];
+      $scope.busquedaMapaEjecutada = false;
+      $scope.cargandoLugaresMapa = false;
+      $scope.errorLugaresMapa = "";
       $scope.regionActual = null;
       $scope.cargando = false;
       $scope.errorParadas = "";
@@ -510,6 +642,8 @@
       $scope.errorRutasCiudad = "";
       $scope.cargandoParadasRuta = false;
       $scope.errorParadasRuta = "";
+      $scope.cargandoCatalogoFotos = false;
+      $scope.errorCatalogoFotos = "";
       $scope.stopForm = null;
       $scope.editingStopId = null;
       $scope.cargandoParada = false;
@@ -627,6 +761,131 @@
         if (!stop || !photo) return;
         stop.fotoSeleccionada = photo;
         $scope.seleccionarHistoria(stop, true);
+      };
+
+      $scope.fotosCiudadSeleccionada = function () {
+        return catalogPhotosByCityId[String($scope.ciudadSeleccionadaId)] || [];
+      };
+
+      function updateRouteGalleryPhotos() {
+        if (!$scope.rutaSeleccionada || !$scope.paradasRuta.length) {
+          $scope.fotosRutaSeleccionada = [];
+          return;
+        }
+
+        var photoGroups = $scope.paradasRuta.slice().sort(function (first, second) {
+          return Number(first.orden) - Number(second.orden);
+        }).map(function (stop) {
+          var photos = (catalogPhotosByStopId[String(stop.id)] || []).slice();
+          var loadedStop = $scope.paradas.filter(function (candidate) {
+            return String(candidate.id) === String(stop.id);
+          })[0];
+          (loadedStop && loadedStop.galeriaCommons || []).forEach(function (photo) {
+            var duplicate = photos.some(function (existing) {
+              return existing.url === photo.url;
+            });
+            if (!duplicate) photos.push(photo);
+          });
+          return {
+            stopName: stop.nombre || "",
+            photos: photos.filter(function (photo) {
+              return photo && photo.url && photo.page && !photo.isRepresentative;
+            })
+          };
+        });
+        var result = [];
+        var seen = Object.create(null);
+        for (var photoIndex = 0; photoIndex < 8 && result.length < 12; photoIndex += 1) {
+          var addedPhoto = false;
+          photoGroups.forEach(function (group) {
+            var photo = group.photos[photoIndex];
+            if (!photo || seen[photo.url]) return;
+            seen[photo.url] = true;
+            result.push(angular.extend({}, photo, { stopName: group.stopName }));
+            addedPhoto = true;
+          });
+          if (!addedPhoto) break;
+        }
+        $scope.fotosRutaSeleccionada = result;
+      }
+
+      $scope.nombreCiudadSeleccionada = function () {
+        var city = $scope.ciudades.filter(function (candidate) {
+          return String(candidate.id) === String($scope.ciudadSeleccionadaId);
+        })[0];
+        return city ? city.nombre : "";
+      };
+
+      $scope.cambioCiudadMapa = function () {
+        landmarkRequestId += 1;
+        $scope.resultadosLugaresMapa = [];
+        $scope.busquedaMapaEjecutada = false;
+        $scope.cargandoLugaresMapa = false;
+        $scope.errorLugaresMapa = "";
+        clearLandmarkMarkers();
+
+        var city = getCityById($scope.ciudadMapaId);
+        var coordinates = getCoordinates(city);
+        if (!map) return;
+        if (coordinates) map.setView(coordinates, 12, { animate: true });
+        else updateMarkers();
+      };
+
+      $scope.limpiarResultadosBusquedaMapa = function () {
+        landmarkRequestId += 1;
+        $scope.resultadosLugaresMapa = [];
+        $scope.busquedaMapaEjecutada = false;
+        $scope.cargandoLugaresMapa = false;
+        $scope.errorLugaresMapa = "";
+        clearLandmarkMarkers();
+      };
+
+      $scope.buscarLugaresEmblematicos = function () {
+        var query = String($scope.busquedaLugarMapa || "").trim();
+        var city = getCityById($scope.ciudadMapaId);
+        $scope.busquedaMapaEjecutada = true;
+        $scope.errorLugaresMapa = "";
+        if (!city) {
+          $scope.errorLugaresMapa = $scope.t("mapSearchCityRequired");
+          return;
+        }
+        if (query.length < 2) {
+          $scope.errorLugaresMapa = $scope.t("mapSearchQueryRequired");
+          return;
+        }
+
+        var requestId = ++landmarkRequestId;
+        $scope.cargandoLugaresMapa = true;
+        $scope.resultadosLugaresMapa = [];
+        clearLandmarkMarkers();
+        nearbyPlacesService.searchLandmarks(query, city).then(function (places) {
+          if (requestId !== landmarkRequestId) return;
+          $scope.resultadosLugaresMapa = places;
+          updateLandmarkMarkers(places);
+          if (places.length > 1 && landmarkLayer.getBounds().isValid()) {
+            map.fitBounds(landmarkLayer.getBounds(), { padding: [30, 30], maxZoom: 15 });
+          } else if (places.length) {
+            map.setView([places[0].latitude, places[0].longitude], 15, { animate: true });
+          }
+        }).catch(function (error) {
+          if (requestId !== landmarkRequestId) return;
+          var status = error && Number.isFinite(error.status) && error.status > 0
+            ? " (" + error.status + ")"
+            : "";
+          $scope.errorLugaresMapa = $scope.t("mapSearchError") + status;
+        }).finally(function () {
+          if (requestId === landmarkRequestId) $scope.cargandoLugaresMapa = false;
+        });
+      };
+
+      $scope.centrarLugarMapa = function (place) {
+        if (!map || !place) return;
+        scrollToMap();
+        map.invalidateSize();
+        map.setView([place.latitude, place.longitude], Math.max(map.getZoom(), 15), {
+          animate: true
+        });
+        if (place.marker) place.marker.openPopup();
       };
 
       $scope.fotoPrincipal = function (stop) {
@@ -846,6 +1105,7 @@
       $scope.seleccionarRutaGestion = function (route) {
         $scope.rutaSeleccionada = route || null;
         $scope.paradasRuta = [];
+        $scope.fotosRutaSeleccionada = [];
         $scope.stopForm = null;
         $scope.editingStopId = null;
         $scope.errorParadasRuta = "";
@@ -1160,6 +1420,12 @@
         return [latitude, longitude];
       }
 
+      function getCityById(cityId) {
+        return $scope.ciudades.filter(function (city) {
+          return String(city.id) === String(cityId);
+        })[0] || null;
+      }
+
       function normalizeText(value) {
         return String(value).toLocaleLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
       }
@@ -1196,6 +1462,7 @@
           maxZoom: 19
         }).addTo(map);
         markerLayer = L.featureGroup().addTo(map);
+        landmarkLayer = L.featureGroup().addTo(map);
         restaurantLayer = L.layerGroup().addTo(map);
         routeLayer = L.featureGroup().addTo(map);
         touristRouteLayer = L.featureGroup().addTo(map);
@@ -1244,6 +1511,36 @@
         } else {
           map.setView(defaultCenter, 5);
         }
+      }
+
+      function clearLandmarkMarkers() {
+        if (landmarkLayer) landmarkLayer.clearLayers();
+      }
+
+      function updateLandmarkMarkers(places) {
+        if (!landmarkLayer) return;
+        landmarkLayer.clearLayers();
+        (places || []).forEach(function (place) {
+          if (!isValidCoordinate(place.latitude, place.longitude)) return;
+          var marker = L.marker([place.latitude, place.longitude]);
+          var popup = document.createElement("div");
+          var name = document.createElement("strong");
+          name.textContent = place.name;
+          popup.appendChild(name);
+          if (place.category) {
+            var category = document.createElement("div");
+            category.textContent = place.category;
+            popup.appendChild(category);
+          }
+          var source = document.createElement("a");
+          source.href = place.sourceUrl;
+          source.target = "_blank";
+          source.rel = "noopener noreferrer";
+          source.textContent = $scope.t("mapSearchSource");
+          popup.appendChild(source);
+          marker.bindPopup(popup).addTo(landmarkLayer);
+          place.marker = marker;
+        });
       }
 
       function updateTouristRoutes() {
@@ -1367,6 +1664,9 @@
         $scope.errorCatalogosRuta = "";
         apiService.getCities().then(function (cities) {
           $scope.ciudades = cities;
+          cities.forEach(function (city) {
+            city.fotosCatalogo = catalogPhotosByCityId[String(city.id)] || [];
+          });
           if ($scope.ciudadSeleccionadaId && !cities.some(function (city) {
             return String(city.id) === String($scope.ciudadSeleccionadaId);
           })) {
@@ -1422,6 +1722,7 @@
             if (!Number.isFinite(secondOrder)) secondOrder = Number.POSITIVE_INFINITY;
             return firstOrder - secondOrder;
           });
+          updateRouteGalleryPhotos();
         }).catch(function (error) {
           if (requestId === routeStopsRequestId) {
             $scope.errorParadasRuta = getErrorMessage(error);
@@ -1587,6 +1888,78 @@
         var pending = $scope.paradas.filter(function (stop) {
           return !stop._galleryRequested;
         });
+        if (!pending.length) return;
+
+        loadPhotoCatalog().then(function () {
+          var stopsNeedingFallback = [];
+          pending.forEach(function (stop) {
+            var catalogPhotos = catalogPhotosByStopId[String(stop.id)] || [];
+            stop.galeriaCommons = catalogPhotos.slice(0, 8);
+            stop.fotoCommons = stop.galeriaCommons[0] || null;
+            stop._galleryRequested = true;
+            stop._galleryLoading = catalogPhotos.length < 8;
+            if (catalogPhotos.length < 8) stopsNeedingFallback.push(stop);
+          });
+          updateRouteGalleryPhotos();
+          searchMissingSiteImages(stopsNeedingFallback);
+        });
+      }
+
+      function loadPhotoCatalog() {
+        if (photoCatalogPromise) return photoCatalogPromise;
+
+        $scope.cargandoCatalogoFotos = true;
+        photoCatalogPromise = apiService.getPhotoCatalog().then(function (catalog) {
+          if (!catalog || !Array.isArray(catalog.ciudades)) {
+            throw new Error("El manifiesto de fotos no contiene la lista de ciudades esperada.");
+          }
+
+          catalogPhotosByCityId = {};
+          catalogPhotosByStopId = {};
+          catalog.ciudades.forEach(function (city) {
+            catalogPhotosByCityId[String(city.id)] = mapCatalogPhotos(city.fotos);
+            (city.sitios || []).forEach(function (site) {
+              if (site.id !== null && site.id !== undefined) {
+                catalogPhotosByStopId[String(site.id)] = mapCatalogPhotos(site.fotos);
+              }
+            });
+          });
+          $scope.ciudades.forEach(function (city) {
+            city.fotosCatalogo = catalogPhotosByCityId[String(city.id)] || [];
+          });
+          $scope.errorCatalogoFotos = "";
+          return catalog;
+        }).catch(function (error) {
+          catalogPhotosByCityId = {};
+          catalogPhotosByStopId = {};
+          $scope.ciudades.forEach(function (city) {
+            city.fotosCatalogo = [];
+          });
+          $scope.errorCatalogoFotos = getErrorMessage(error);
+          return null;
+        }).finally(function () {
+          $scope.cargandoCatalogoFotos = false;
+        });
+        return photoCatalogPromise;
+      }
+
+      function mapCatalogPhotos(photos) {
+        return (Array.isArray(photos) ? photos : []).map(function (photo) {
+          var url = photo && apiService.getCatalogImageUrl(photo.url);
+          if (!url) return null;
+          return {
+            url: url,
+            page: photo.fuente || "",
+            title: photo.titulo || "",
+            author: photo.autor || "",
+            license: photo.licencia || "",
+            licenseUrl: photo.licenciaUrl || "",
+            isRepresentative: photo.representativa === true
+          };
+        }).filter(Boolean);
+      }
+
+      function searchMissingSiteImages(pending) {
         var nextIndex = 0;
         var activeRequests = 0;
         var failedRequests = 0;
@@ -1612,10 +1985,17 @@
           activeRequests += 1;
 
           apiService.searchCommonsImages(query).then(function (photos) {
-            var gallery = (photos || []).filter(function (photo) {
+            var gallery = (stop.galeriaCommons || []).slice();
+            (photos || []).filter(function (photo) {
               return isRelevantPhoto(photo, stop.nombre);
-            }).slice(0, 5);
-            if (apiImage && gallery.length < 5) {
+            }).some(function (photo) {
+              var duplicate = gallery.some(function (existing) {
+                return existing.url === photo.url || (existing.page && existing.page === photo.page);
+              });
+              if (!duplicate && gallery.length < 8) gallery.push(photo);
+              return gallery.length >= 8;
+            });
+            if (apiImage && gallery.length < 8) {
               gallery.push({
                 url: apiImage,
                 page: "",
@@ -1627,6 +2007,7 @@
             stop.fotoCommons = gallery.filter(function (photo) {
               return !photo.isRepresentative;
             })[0] || null;
+            updateRouteGalleryPhotos();
           }).catch(function () {
             failedRequests += 1;
           }).finally(function () {

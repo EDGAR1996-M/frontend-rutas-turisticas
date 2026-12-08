@@ -3,6 +3,7 @@
 
   angular.module("rutasApp").factory("nearbyPlacesService", ["$http", "$q", function ($http, $q) {
     var restaurantCache = {};
+    var landmarkCache = {};
 
     return {
       getRestaurants: function (latitude, longitude) {
@@ -44,6 +45,64 @@
         restaurantCache[cacheKey] = request;
         return request.catch(function (error) {
           delete restaurantCache[cacheKey];
+          return $q.reject(error);
+        });
+      },
+
+      searchLandmarks: function (query, city) {
+        var searchText = String(query || "").trim();
+        var cityName = String(city && city.nombre || "").trim();
+        if (!searchText || !cityName) {
+          return $q.reject(new Error("Se requiere una búsqueda y una ciudad."));
+        }
+
+        var latitude = Number(city.latitud);
+        var longitude = Number(city.longitud);
+        var hasCoordinates = Number.isFinite(latitude) && Number.isFinite(longitude) &&
+          latitude >= -90 && latitude <= 90 && longitude >= -180 && longitude <= 180;
+        var countryName = city.pais && city.pais.nombre || "";
+        var searchQuery = [searchText, cityName, countryName].filter(Boolean).join(", ");
+        var cacheKey = [
+          searchQuery.toLocaleLowerCase(),
+          hasCoordinates ? latitude.toFixed(4) + "," + longitude.toFixed(4) : ""
+        ].join("|");
+        if (Object.prototype.hasOwnProperty.call(landmarkCache, cacheKey)) {
+          return $q.when(landmarkCache[cacheKey]);
+        }
+
+        var params = { q: searchQuery, limit: 20 };
+        if (hasCoordinates) {
+          var latitudeOffset = 50 / 111.32;
+          var longitudeOffset = latitudeOffset /
+            Math.max(0.1, Math.cos(latitude * Math.PI / 180));
+          params.lat = latitude;
+          params.lon = longitude;
+          params.bbox = [
+            Math.max(-180, longitude - longitudeOffset),
+            Math.max(-90, latitude - latitudeOffset),
+            Math.min(180, longitude + longitudeOffset),
+            Math.min(90, latitude + latitudeOffset)
+          ].join(",");
+        }
+
+        var request = $http.get("https://photon.komoot.io/api/", {
+          params: params
+        }).then(function (response) {
+          var features = response.data && response.data.features || [];
+          var seen = {};
+          return features.map(function (feature) {
+            return normalizeLandmark(feature, latitude, longitude, hasCoordinates);
+          }).filter(function (place) {
+            if (!place || Object.prototype.hasOwnProperty.call(seen, place.id)) return false;
+            seen[place.id] = true;
+            return true;
+          }).sort(function (first, second) {
+            return (first.distanceMeters || 0) - (second.distanceMeters || 0);
+          }).slice(0, 10);
+        });
+        landmarkCache[cacheKey] = request;
+        return request.catch(function (error) {
+          delete landmarkCache[cacheKey];
           return $q.reject(error);
         });
       },
@@ -90,6 +149,41 @@
         });
       }
     };
+
+    function normalizeLandmark(feature, centerLatitude, centerLongitude, hasCenterCoordinates) {
+      var properties = feature && feature.properties;
+      var coordinates = feature && feature.geometry && feature.geometry.coordinates;
+      if (!properties || !coordinates || coordinates.length < 2) return null;
+
+      var name = String(properties.name || "").trim();
+      var latitude = Number(coordinates[1]);
+      var longitude = Number(coordinates[0]);
+      var osmType = {
+        N: "node",
+        W: "way",
+        R: "relation"
+      }[properties.osm_type];
+      if (!name || !osmType || !properties.osm_id ||
+          !Number.isFinite(latitude) || !Number.isFinite(longitude) ||
+          latitude < -90 || latitude > 90 || longitude < -180 || longitude > 180) return null;
+
+      var distanceMeters = hasCenterCoordinates
+        ? distanceBetween(latitude, longitude, centerLatitude, centerLongitude)
+        : null;
+      if (distanceMeters !== null && distanceMeters > 50000) return null;
+
+      var category = properties.osm_value || properties.type || "";
+      return {
+        id: properties.osm_type + properties.osm_id,
+        name: name,
+        category: String(category).replace(/_/g, " "),
+        latitude: latitude,
+        longitude: longitude,
+        distanceMeters: distanceMeters,
+        sourceUrl: "https://www.openstreetmap.org/" + osmType + "/" +
+          encodeURIComponent(properties.osm_id)
+      };
+    }
 
     function normalizeRestaurant(feature, centerLatitude, centerLongitude) {
       var properties = feature && feature.properties;

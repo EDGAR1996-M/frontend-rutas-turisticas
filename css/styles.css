@@ -196,6 +196,69 @@ main > section[id] {
   transition: transform 220ms ease, box-shadow 220ms ease;
 }
 
+.map-landmark-panel {
+  padding: 1rem;
+  border: 1px solid rgba(23, 60, 53, 0.12);
+  border-radius: 0.8rem;
+  background: rgba(246, 244, 235, 0.96);
+  box-shadow: 0 10px 24px rgba(23, 60, 53, 0.1);
+}
+
+.map-landmark-search {
+  display: grid;
+  grid-template-columns: minmax(150px, 0.75fr) minmax(220px, 1.5fr) auto;
+  align-items: end;
+  gap: 0.75rem;
+}
+
+.map-landmark-search .form-label {
+  margin-bottom: 0.35rem;
+}
+
+.map-landmark-submit {
+  min-height: 2.4rem;
+  white-space: nowrap;
+}
+
+.map-landmark-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 0.6rem;
+}
+
+.map-landmark-result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid rgba(23, 60, 53, 0.12);
+  border-radius: 0.65rem;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.map-landmark-result-focus {
+  display: grid;
+  flex: 1;
+  gap: 0.15rem;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  color: #173c35;
+  text-align: left;
+  background: transparent;
+}
+
+.map-landmark-result-focus:focus-visible {
+  outline: 2px solid #19734e;
+  outline-offset: 3px;
+}
+
+.map-landmark-source {
+  flex: 0 0 auto;
+}
+
 .route-management,
 .place-reviews {
   padding: clamp(1rem, 3vw, 1.75rem);
@@ -495,6 +558,59 @@ main > section[id] {
   border: 1px solid rgba(23, 60, 53, 0.1);
   border-radius: 0.8rem;
   background: rgba(255, 255, 255, 0.82);
+}
+
+.city-photo-gallery {
+  padding: 1rem;
+  border: 1px solid rgba(23, 60, 53, 0.12);
+  border-radius: 0.8rem;
+  background: rgba(255, 255, 255, 0.86);
+}
+
+.city-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+  gap: 0.75rem;
+}
+
+.city-photo-card {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid rgba(23, 60, 53, 0.12);
+  border-radius: 0.65rem;
+  background: #fff;
+}
+
+.city-photo-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: #dfe8df;
+}
+
+.city-photo-card figcaption {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.55rem;
+  color: #42564e;
+  font-size: 0.72rem;
+  overflow-wrap: anywhere;
+}
+
+.city-photo-title {
+  display: -webkit-box;
+  overflow: hidden;
+  font-weight: 700;
+  line-height: 1.3;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.route-photo-stop {
+  color: #173c35;
+  font-weight: 700;
 }
 
 .photo-thumbnails {
@@ -866,6 +982,18 @@ main > section[id] {
 @media (max-width: 575.98px) {
   .hero .lead {
     font-size: 1rem;
+  }
+
+  .map-landmark-search {
+    grid-template-columns: 1fr;
+  }
+
+  .map-landmark-submit {
+    width: 100%;
+  }
+
+  .map-landmark-result {
+    align-items: flex-start;
   }
 
   .route-map {
